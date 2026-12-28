@@ -83,11 +83,7 @@ class ChatbotService:
                         "recovery_applied": False,
                     }
 
-            prompt = (
-                f"O estudante pediu uma explicação simplificada para: '{clean_input}'.\n"
-                "Responda de forma muito clara, direta, sem jargões, em frases curtas e com um exemplo prático."
-            )
-            answer = self.generative_service.generate_free_response(prompt, simplified=True)
+            answer = self.generative_service.generate_free_response(clean_input, simplified=True)
             return {
                 "answer": answer,
                 "intent": "generativo_simplificado",

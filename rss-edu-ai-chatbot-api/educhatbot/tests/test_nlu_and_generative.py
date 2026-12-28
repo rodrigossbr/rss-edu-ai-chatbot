@@ -15,6 +15,7 @@ def test_nlu_heuristic_and_gemini_structured_output_paths():
     assert nlu.analyze_text("")["intent"] == "desconhecido"
     assert nlu.analyze_text("Oi")["intent"] == "saudacao"
     assert nlu.analyze_text("O que você pode fazer por mim?")["intent"] == "explicar_funcionalidades"
+    assert nlu.analyze_text("O que vc pode fazer?")["intent"] == "explicar_funcionalidades"
     assert nlu.analyze_text("Quero vídeos sobre matemática")["intent"] == "buscar_video_educacional"
 
     inst = nlu.analyze_text("Quais os horários da biblioteca em São Leopoldo?")
@@ -68,7 +69,7 @@ def test_nlu_heuristic_and_gemini_structured_output_paths():
 def test_generative_service_llm_and_offline_fallback():
     offline = GenerativeService(api_key="")
     assert offline.is_llm_enabled is False
-    assert "modo sem chave Gemini" in offline.generate_free_response("Dicas de estudo")
+    assert "Modo sem chave Gemini" in offline.generate_free_response("Dicas de estudo")
     assert "Resumo simplificado" in offline.generate_free_response("Dicas", simplified=True)
 
     fake_client = MagicMock()
@@ -78,4 +79,4 @@ def test_generative_service_llm_and_offline_fallback():
     assert online.generate_free_response("Explique algoritmos") == "Resposta via Gemini 2.5"
 
     fake_client.models.generate_content.side_effect = RuntimeError("timeout")
-    assert "modo sem chave Gemini" in online.generate_free_response("Explique algoritmos")
+    assert "temporariamente indisponível" in online.generate_free_response("Explique algoritmos")

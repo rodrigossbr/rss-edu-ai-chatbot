@@ -126,7 +126,10 @@ export class LocalDemoEngineService {
     if (
       norm.includes('o que voce pode fazer') ||
       norm.includes('o que voce faz') ||
+      norm.includes('o que vc pode fazer') ||
+      norm.includes('o que vc faz') ||
       norm.includes('como voce funciona') ||
+      norm.includes('como vc funciona') ||
       norm.includes('funcionalidades') ||
       norm.includes('ajuda')
     ) {

@@ -140,7 +140,12 @@ class NLUService:
             for phrase in (
                 "o que voce pode fazer",
                 "o que voce faz",
+                "o que vc pode fazer",
+                "o que vc faz",
                 "como voce funciona",
+                "como vc funciona",
+                "quem e voce",
+                "quem e vc",
                 "suas funcoes",
                 "ajuda",
                 "funcionalidades",
