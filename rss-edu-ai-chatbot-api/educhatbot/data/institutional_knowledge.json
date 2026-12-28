@@ -1,6 +1,6 @@
 {
   "instituicao": {
-    "nome": "Universidade Modelo Inclusiva (Campus Demonstrativo TCC)",
+    "nome": "Universidade Modelo Inclusiva (Base Demonstrativa)",
     "site": "https://www.unisinos.br",
     "nota": "Base institucional estruturada de demonstração com foco em acessibilidade (WCAG 2.1, Libras e tecnologias assistivas). Pode ser substituída por uma API universitária real via EDU_CONTENT_BASE_URL."
   },

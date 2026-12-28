@@ -111,7 +111,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "RSS Edu AI Chatbot — API Inclusiva",
     "DESCRIPTION": (
-        "API REST do Chatbot Educacional Inclusivo com IA (TCC Ciência da Computação — Unisinos 2025). "
+        "API REST do Assistente Educacional Inclusivo com IA (ED) para estudantes com deficiência visual e auditiva. "
         "Orquestra NLU (Gemini 2.5 Flash com Structured Outputs), base institucional verificada, "
         "modo de texto simplificado, recuperação por feedback negativo e transparência de origem da resposta."
     ),

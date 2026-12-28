@@ -12,7 +12,7 @@ IGNORED_STRUCTURED_INTENTS = frozenset({"saudacao", "desconhecido", "modo_genera
 
 
 class ChatbotService:
-    """Central orchestrator implementing the hybrid inclusive pipeline from the TCC.
+    """Central orchestrator implementing the hybrid inclusive educational AI pipeline.
 
     Precedence order:
     1. Direct text simplification (`simplify=True`)

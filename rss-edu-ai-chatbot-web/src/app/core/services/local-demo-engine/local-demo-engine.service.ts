@@ -132,7 +132,7 @@ export class LocalDemoEngineService {
     ) {
       return {
         answer:
-          'Eu sou o **ED**, assistente educacional inclusivo do TCC (Unisinos 2025)!\n\n' +
+          'Eu sou o **ED**, assistente educacional inclusivo com IA!\n\n' +
           '• **Dados institucionais verificados:** horários, contatos, FAQs e apoio do Núcleo de Acessibilidade (NAI) em São Leopoldo e Porto Alegre.\n' +
           '• **Disciplinas e aprofundamento:** Geografia, Matemática, Ciência da Computação (WCAG/Algoritmos), Ciências, História e Português.\n' +
           '• **Vídeos educativos legendados** organizados por tema.\n' +

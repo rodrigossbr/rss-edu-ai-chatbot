@@ -251,7 +251,7 @@ export class ChatPageComponent implements OnInit {
       id: 'welcome-ed',
       role: 'bot',
       text:
-        'Olá! Eu sou o **ED**, assistente educacional **inclusivo** desenvolvido para apoiar estudantes com **deficiência visual e auditiva** (TCC Unisinos).\n\n' +
+        'Olá! Eu sou o **ED**, assistente educacional **inclusivo** desenvolvido para apoiar estudantes com **deficiência visual e auditiva**.\n\n' +
         'Você pode digitar ou usar o **microfone**, ouvir qualquer resposta com **leitura por voz (TTS)**, traduzir para **Libras (VLibras)**, ativar **Alto Contraste (WCAG AAA)** ou pedir **Texto Simplificado**.\n\n' +
         'Experimente uma das sugestões abaixo ou faça sua pergunta!',
       intent: 'saudacao',

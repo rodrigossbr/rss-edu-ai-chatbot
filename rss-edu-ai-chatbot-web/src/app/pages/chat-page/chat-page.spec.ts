@@ -182,7 +182,7 @@ describe('ChatPageComponent', () => {
     expect(prefs.ttsRate()).toBe(1.4);
 
     // About modal open & close via escape
-    queryEl(host, 'button[aria-label*="sobre o TCC"]').click();
+    queryEl(host, 'button[aria-label*="sobre o projeto"]').click();
     fixture.detectChanges();
     expect(host.querySelector('.modal-card')).not.toBeNull();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));

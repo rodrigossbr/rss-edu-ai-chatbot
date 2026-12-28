@@ -18,7 +18,7 @@
 ---
 
 > [!IMPORTANT]
-> **Inclusive Education Mission (Unisinos 2025 Computer Science Thesis):** This project is the production-ready evolution of the undergraduate thesis *"Chatbot Educacional com Inteligência Artificial e Acessibilidade para Alunos com Deficiência Visual e Auditiva"*. Every architectural decision prioritizes **digital inclusion, accessibility (WCAG 2.1 / AAA), Libras sign-language translation, voice interaction, AI transparency, and anonymous privacy** for visually and hearing-impaired students.
+> **Inclusive Education Mission:** This open-source platform provides an accessible AI educational assistant (**ED**) designed specifically for **visually and hearing-impaired students**. Every architectural decision prioritizes **digital inclusion, WCAG 2.1 / AAA accessibility, Libras sign-language translation (VLibras), voice interaction (STT/TTS), AI transparency, and anonymous privacy**.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
 
 ### Embedded Institutional Base + Optional University REST API
 
-In the original thesis prototype, Mockoon ran locally to emulate institutional endpoints. For cloud-native deployment on **Google Cloud Run** and **GitHub Pages**, the backend now ships with a rich, curated **embedded institutional knowledge base** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`) covering:
+For cloud-native deployment on **Google Cloud Run** and **GitHub Pages**, the API ships with a rich, curated **embedded institutional knowledge base** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`) covering:
 - **2 Campi (São Leopoldo & Porto Alegre)** with accessible sectors (**NAI — Núcleo de Acessibilidade e Inclusão**, Biblioteca Central with Braille/DAISY/NVDA, Secretaria Acadêmica, Financeiro, Laboratórios).
 - **6 Academic Disciplines** (*Geografia, Matemática, Ciência da Computação / WCAG, Ciências, História, Português*) and **9 Deep-Dive Topics** with ready-to-use simplified summaries.
 - **6 Curated Captioned Video Topics** for inclusive study.
@@ -163,7 +163,7 @@ rss-edu-ai-chatbot/
 │   ├── public/                 # RSS brand logos & favicons
 │   └── src/app/
 │       ├── core/               # Models, @rssbr/state-store prefs, API, TTS, STT, VLibras, Demo Engine
-│       ├── pages/chat-page/    # Accessible ED chat workspace & About TCC modal
+│       ├── pages/chat-page/    # Accessible ED chat workspace & About modal
 │       └── shared/             # FocusTtsDirective & SafeMarkdownPipe
 └── .github/workflows/          # CI, GitHub Pages deploy, and Cloud Run deploy
 ```

@@ -18,7 +18,7 @@
 ---
 
 > [!IMPORTANT]
-> **Projeto de Educação Inclusiva (TCC Unisinos 2025 — Ciência da Computação):** Este repositório é a modernização em nível de produção do Trabalho de Conclusão de Curso *"Chatbot Educacional com Inteligência Artificial e Acessibilidade para Alunos com Deficiência Visual e Auditiva"*. Toda a arquitetura foi projetada para promover **inclusão digital, acessibilidade nativa (WCAG 2.1 / AAA), tradução em Libras, interação por voz, transparência de IA e privacidade anônima**.
+> **Projeto de Educação Inclusiva:** Esta plataforma open-source oferece um assistente educacional com IA (**ED**) desenvolvido especificamente para apoiar **estudantes com deficiência visual e auditiva**. Toda a arquitetura prioriza **inclusão digital, acessibilidade nativa (WCAG 2.1 / AAA), tradução em Libras (VLibras), interação por voz (STT/TTS), transparência de IA e privacidade anônima**.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
 
 ### Base Institucional Embarcada na Nuvem + Integração com API Universitária
 
-No protótipo original do TCC, os dados institucionais dependiam do Mockoon local. Para rodar diretamente em **Google Cloud Run** e **GitHub Pages**, o backend agora inclui uma **base institucional rica e embarcada** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`):
+Para rodar diretamente em **Google Cloud Run** e **GitHub Pages** sem depender de servidores de mock locais, a API já inclui uma **base institucional rica e embarcada** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`):
 - **2 Campi (São Leopoldo e Porto Alegre)** com setores inclusivos (**NAI — Núcleo de Acessibilidade e Inclusão**, Biblioteca Central com Braille/DAISY/NVDA, Secretaria Acadêmica, Financeiro e Laboratórios).
 - **6 Disciplinas** (*Geografia, Matemática, Ciência da Computação / WCAG, Ciências, História e Português*) e **9 Tópicos de Aprofundamento** com resumos simplificados prontos.
 - **6 Temas de Vídeos Educacionais Legendados**.
@@ -163,7 +163,7 @@ rss-edu-ai-chatbot/
 │   ├── public/                 # Logos RSS e favicons
 │   └── src/app/
 │       ├── core/               # Models, prefs @rssbr/state-store, API, TTS, STT, VLibras, Demo Engine
-│       ├── pages/chat-page/    # Chat inclusivo com ED e modal Sobre o TCC
+│       ├── pages/chat-page/    # Chat inclusivo com ED e modal Sobre o Projeto
 │       └── shared/             # FocusTtsDirective e SafeMarkdownPipe
 └── .github/workflows/          # CI, deploy GitHub Pages e deploy Cloud Run
 ```

@@ -5,7 +5,7 @@ All notable changes to **RSS Edu AI Chatbot** will be documented in this file.
 ## [1.0.0] - 2026-12-28
 
 ### Added
-- Unified full-stack monorepo (`rss-edu-ai-chatbot-api/` + `rss-edu-ai-chatbot-web/`) modernizing the Unisinos 2025 inclusive education thesis (*Chatbot Educacional com Inteligência Artificial e Acessibilidade para Alunos com Deficiência Visual e Auditiva*).
+- Unified full-stack monorepo (`rss-edu-ai-chatbot-api/` + `rss-edu-ai-chatbot-web/`) for an inclusive educational AI assistant designed for visually and hearing-impaired students.
 - **Backend (Django 5.2 + DRF + Google GenAI):**
   - Migrated to the official `google-genai` SDK targeting `gemini-2.5-flash` with Pydantic Structured Outputs and deterministic PT-BR fallback when `GEMINI_API_KEY` is omitted.
   - Replaced mandatory Mockoon dependency with a rich embedded institutional knowledge base (`institutional_knowledge.json`) covering São Leopoldo & Porto Alegre campi, NAI (Núcleo de Acessibilidade e Inclusão), 6 academic disciplines, 9 deep-dive topics with simplified summaries, and captioned video catalogs — while preserving optional external university REST API integration via `EDU_CONTENT_BASE_URL`.
