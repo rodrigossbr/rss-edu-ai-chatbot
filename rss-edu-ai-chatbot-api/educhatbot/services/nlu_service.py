@@ -171,9 +171,10 @@ class NLUService:
             }
 
         topic_match = self._detect_known_topic(norm)
-        if topic_match and any(
-            w in norm for w in ("explique", "explica", "aprofunde", "aprofundar", "o que e", "sobre", "detalhe", "como funciona")
-        ):
+        asks_catalog = any(
+            w in norm for w in ("disciplina", "disciplinas", "materias", "conteudo", "conteudos")
+        )
+        if topic_match and not asks_catalog:
             intent = "aprofundar_topico"
             return {
                 "intent": self._respect_rejected(intent, rejected_intents),
@@ -181,18 +182,11 @@ class NLUService:
             }
 
         disc = self._detect_disciplina(norm)
-        if disc or any(w in norm for w in ("disciplina", "disciplinas", "materias", "conteudo", "conteudos")):
+        if disc or asks_catalog:
             intent = "buscar_conteudo_disciplina"
             return {
                 "intent": self._respect_rejected(intent, rejected_intents),
                 "entities": {"disciplina": disc},
-            }
-
-        if topic_match:
-            intent = "aprofundar_topico"
-            return {
-                "intent": self._respect_rejected(intent, rejected_intents),
-                "entities": {"topico": topic_match},
             }
 
         return {"intent": "modo_generativo", "entities": {}}
