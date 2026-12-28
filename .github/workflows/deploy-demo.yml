@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
     paths:
-      - 'frontend/**'
+      - 'rss-edu-ai-chatbot-web/**'
       - '.github/workflows/deploy-demo.yml'
   workflow_dispatch:
 
@@ -22,14 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: rss-edu-ai-chatbot-web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: rss-edu-ai-chatbot-web/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Inject Cloud Run API URL (if configured)
@@ -48,7 +48,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/dist/rss-edu-ai-chatbot/browser
+          path: rss-edu-ai-chatbot-web/dist/rss-edu-ai-chatbot/browser
 
   deploy:
     environment:

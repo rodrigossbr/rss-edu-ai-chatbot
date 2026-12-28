@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/logo-icon.png" alt="RSS Edu AI Chatbot" width="140" />
+  <img src="./rss-edu-ai-chatbot-web/public/img/logo-with-name.png" alt="RSS Edu AI Chatbot" width="240" />
   <h1>RSS Edu AI Chatbot</h1>
   <p><strong>Inclusive Educational AI Assistant (ED) for Visually &amp; Hearing-Impaired Students — Angular 21, Django 5.2, Google Gemini 2.5 Flash, WCAG 2.1 AAA, Web Speech (STT/TTS) &amp; VLibras</strong></p>
 
@@ -52,7 +52,7 @@ flowchart TD
 
 ### Embedded Institutional Base + Optional University REST API
 
-In the original thesis prototype, Mockoon ran locally to emulate institutional endpoints. For cloud-native deployment on **Google Cloud Run** and **GitHub Pages**, the backend now ships with a rich, curated **embedded institutional knowledge base** (`backend/educhatbot/data/institutional_knowledge.json`) covering:
+In the original thesis prototype, Mockoon ran locally to emulate institutional endpoints. For cloud-native deployment on **Google Cloud Run** and **GitHub Pages**, the backend now ships with a rich, curated **embedded institutional knowledge base** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`) covering:
 - **2 Campi (São Leopoldo & Porto Alegre)** with accessible sectors (**NAI — Núcleo de Acessibilidade e Inclusão**, Biblioteca Central with Braille/DAISY/NVDA, Secretaria Acadêmica, Financeiro, Laboratórios).
 - **6 Academic Disciplines** (*Geografia, Matemática, Ciência da Computação / WCAG, Ciências, História, Português*) and **9 Deep-Dive Topics** with ready-to-use simplified summaries.
 - **6 Curated Captioned Video Topics** for inclusive study.
@@ -75,8 +75,8 @@ docker compose up --build
 ### Option 2 — Frontend & Backend Separately
 
 ```bash
-# Backend (Python 3.13 + Django 5.2)
-cd backend
+# API (Python 3.13 + Django 5.2)
+cd rss-edu-ai-chatbot-api
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -84,8 +84,8 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
 
-# Frontend (Angular 21)
-cd ../frontend
+# Web (Angular 21)
+cd ../rss-edu-ai-chatbot-web
 npm install
 npm start
 ```
@@ -98,7 +98,7 @@ npm start
 ## ☁️ Deploying to Google Cloud Run + GitHub Pages
 
 1. **Provision Google Cloud Run (Free Tier friendly):**
-   - Run [`infra/setup-gcp.sh`](./infra/setup-gcp.sh) in Google Cloud Shell (or review [`infra/cloud-run-service.yaml`](./infra/cloud-run-service.yaml)) to enable Artifact Registry, Secret Manager (`DJANGO_SECRET_KEY`, `GEMINI_API_KEY`), and Workload Identity Federation for GitHub Actions.
+   - Run [`rss-edu-ai-chatbot-api/infra/setup-gcp.sh`](./rss-edu-ai-chatbot-api/infra/setup-gcp.sh) in Google Cloud Shell (or review [`rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml`](./rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml)) to enable Artifact Registry, Secret Manager (`rss-edu-ai-django-secret`, `rss-edu-ai-gemini-key`), and Workload Identity Federation for GitHub Actions.
    - Add `GCP_SERVICE_ACCOUNT` and `GCP_WORKLOAD_IDENTITY_PROVIDER` under **GitHub Settings → Secrets and variables → Actions → Secrets**.
 2. **Connect GitHub Pages to Cloud Run:**
    - Once `.github/workflows/deploy-backend.yml` deploys the API, save its Cloud Run URL as `API_BASE_URL` under **Actions → Variables**.
@@ -122,25 +122,31 @@ npm start
 ## 🧪 Quality & Testing
 
 ```bash
-# Frontend (Angular 21 + ESLint + Vitest V8 Coverage)
-cd frontend
+# Web (Angular 21 + ESLint + Vitest V8 Coverage)
+cd rss-edu-ai-chatbot-web
 npm run lint
 npm run test:coverage
 npm run build:gh-pages
 
-# Backend (Django 5.2 + Ruff + Pytest Coverage)
-cd backend
+# API (Django 5.2 + Ruff + Pytest Coverage)
+cd rss-edu-ai-chatbot-api
 ruff check .
 pytest --cov=educhatbot --cov-report=term-missing
 ```
 
 ---
 
-## 📂 Project Structure
+## 📂 Monorepo Structure
+
+| Module | Responsibility | Key Features | Documentation |
+| :--- | :--- | :--- | :--- |
+| [`rss-edu-ai-chatbot-api`](./rss-edu-ai-chatbot-api) | REST API (Django 5.2 + DRF) | Hybrid NLU (Gemini 2.5 Flash Structured Outputs + PT-BR fallback), rich embedded institutional base + optional university REST API, adaptive feedback recovery, OpenAPI/Swagger UI | [API README](./rss-edu-ai-chatbot-api/README.md) |
+| [`rss-edu-ai-chatbot-web`](./rss-edu-ai-chatbot-web) | Inclusive Web SPA (Angular 21) | WCAG 2.1 / AAA High Contrast, Web Speech API (STT/TTS), keyboard focus announcements (`appFocusTts`), VLibras, Simplified Text, AI Transparency badges, `@rssbr/state-store`, GitHub Pages demo fallback | [Web README](./rss-edu-ai-chatbot-web/README.md) |
+| [`rss-edu-ai-chatbot-api/infra`](./rss-edu-ai-chatbot-api/infra) & [`docker-compose.yml`](./docker-compose.yml) | Cloud & Local Orchestration | Google Cloud Run YAML manifest, 1-click GCP WIF setup script, PostgreSQL + API Docker Compose | — |
 
 ```text
 rss-edu-ai-chatbot/
-├── backend/
+├── rss-edu-ai-chatbot-api/
 │   ├── config/                 # Django 5.2 settings, URLs, WSGI/ASGI
 │   ├── educhatbot/
 │   │   ├── controllers/        # DRF endpoints (health, session, ask, feedback, catalog)
@@ -149,15 +155,15 @@ rss-edu-ai-chatbot/
 │   │   ├── serializers/        # Request/response validation & OpenAPI schemas
 │   │   ├── services/           # Chatbot, NLU (Gemini 2.5), Generative, Content, Feedback
 │   │   └── tests/              # Comprehensive pytest suite
+│   ├── infra/                  # Cloud Run YAML manifest & 1-click GCP WIF setup script
 │   ├── Dockerfile              # Cloud Run production container (Gunicorn + Whitenoise)
 │   └── requirements.txt
-├── frontend/
-│   ├── public/                 # RSS brand icon & favicons
+├── rss-edu-ai-chatbot-web/
+│   ├── public/                 # RSS brand logos & favicons
 │   └── src/app/
 │       ├── core/               # Models, @rssbr/state-store prefs, API, TTS, STT, VLibras, Demo Engine
 │       ├── pages/chat-page/    # Accessible ED chat workspace & About TCC modal
 │       └── shared/             # FocusTtsDirective & SafeMarkdownPipe
-├── infra/                      # Cloud Run YAML manifest & GCP WIF setup script
 └── .github/workflows/          # CI, GitHub Pages deploy, and Cloud Run deploy
 ```
 

@@ -7,15 +7,15 @@ venv/
 .pytest_cache/
 .coverage
 htmlcov/
-backend/db.sqlite3
-backend/staticfiles/
-backend/.env
+rss-edu-ai-chatbot-api/db.sqlite3
+rss-edu-ai-chatbot-api/staticfiles/
+rss-edu-ai-chatbot-api/.env
 
 # Node / Angular
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
-frontend/coverage/
+rss-edu-ai-chatbot-web/node_modules/
+rss-edu-ai-chatbot-web/dist/
+rss-edu-ai-chatbot-web/.angular/
+rss-edu-ai-chatbot-web/coverage/
 
 # IDE & OS
 .vscode/

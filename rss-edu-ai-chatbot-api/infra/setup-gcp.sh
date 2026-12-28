@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Provisionamento 1-click da API (rss-edu-ai-chatbot-api) no Google Cloud Run
+# Execute na raiz do repositório clonado no Google Cloud Shell.
+
+PROJECT_ID="${PROJECT_ID:-gen-lang-client-0094559435}"
+REGION="${REGION:-us-central1}"
+GITHUB_REPO="${GITHUB_REPO:-rodrigossbr/rss-edu-ai-chatbot}"
+AR_REPO="rss-apps"
+SERVICE_NAME="rss-edu-ai-chatbot-api"
+SA_NAME="github-deployer"
+IMAGE_TAG="${IMAGE_TAG:-1.0.0}"
+
+SECRET_DJANGO="rss-edu-ai-django-secret"
+SECRET_GEMINI="rss-edu-ai-gemini-key"
+
+if [[ ! -f "rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml" ]]; then
+  echo "Erro: execute este script a partir da raiz do repositório rss-edu-ai-chatbot." >&2
+  exit 1
+fi
+
+gcloud config set project "${PROJECT_ID}"
+PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format="value(projectNumber)")
+COMPUTE_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
+
+echo "1) Habilitando APIs necessárias..."
+gcloud services enable \
+  run.googleapis.com \
+  artifactregistry.googleapis.com \
+  cloudbuild.googleapis.com \
+  iam.googleapis.com \
+  iamcredentials.googleapis.com \
+  secretmanager.googleapis.com
+
+echo "2) Criando repositório no Artifact Registry (${AR_REPO})..."
+gcloud artifacts repositories describe "${AR_REPO}" --location="${REGION}" >/dev/null 2>&1 || \
+  gcloud artifacts repositories create "${AR_REPO}" \
+    --repository-format=docker \
+    --location="${REGION}" \
+    --description="Imagens Docker RSS (${PROJECT_ID})"
+
+echo "3) Validando/criando secrets no Secret Manager..."
+if ! gcloud secrets describe "${SECRET_DJANGO}" >/dev/null 2>&1; then
+  DJANGO_VAL="${DJANGO_SECRET_KEY:-$(openssl rand -hex 32)}"
+  printf '%s' "${DJANGO_VAL}" | gcloud secrets create "${SECRET_DJANGO}" --data-file=-
+  echo "   Secret ${SECRET_DJANGO} gerado automaticamente."
+fi
+
+if ! gcloud secrets describe "${SECRET_GEMINI}" >/dev/null 2>&1; then
+  if [[ -z "${GEMINI_API_KEY:-}" ]]; then
+    read -r -s -p "Informe a GEMINI_API_KEY (ou deixe vazio para modo determinístico): " GEMINI_API_KEY
+    echo ""
+  fi
+  printf '%s' "${GEMINI_API_KEY:-}" | gcloud secrets create "${SECRET_GEMINI}" --data-file=-
+fi
+
+for SEC in "${SECRET_DJANGO}" "${SECRET_GEMINI}"; do
+  gcloud secrets add-iam-policy-binding "${SEC}" \
+    --member="serviceAccount:${COMPUTE_SA}" \
+    --role="roles/secretmanager.secretAccessor" --quiet >/dev/null
+done
+
+echo "4) Criando Service Account de deploy (${SA_EMAIL}) e aguardando propagação..."
+gcloud iam service-accounts describe "${SA_EMAIL}" >/dev/null 2>&1 || \
+  gcloud iam service-accounts create "${SA_NAME}" \
+    --display-name="GitHub Actions Deployer (${PROJECT_ID})"
+
+for _ in $(seq 1 12); do
+  gcloud iam service-accounts describe "${SA_EMAIL}" >/dev/null 2>&1 && break
+  sleep 2
+done
+
+for ROLE in roles/run.admin roles/artifactregistry.writer roles/iam.serviceAccountUser roles/cloudbuild.builds.editor; do
+  gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
+    --member="serviceAccount:${SA_EMAIL}" \
+    --role="${ROLE}" --quiet >/dev/null
+done
+
+echo "5) Configurando Workload Identity Federation (OIDC GitHub Actions)..."
+gcloud iam workload-identity-pools describe "github-pool" --location="global" >/dev/null 2>&1 || \
+  gcloud iam workload-identity-pools create "github-pool" \
+    --location="global" \
+    --display-name="GitHub Actions Pool"
+
+gcloud iam workload-identity-pools providers describe "github-provider" \
+  --location="global" --workload-identity-pool="github-pool" >/dev/null 2>&1 || \
+  gcloud iam workload-identity-pools providers create-oidc "github-provider" \
+    --location="global" \
+    --workload-identity-pool="github-pool" \
+    --display-name="GitHub OIDC Provider" \
+    --attribute-mapping="google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository" \
+    --attribute-condition="assertion.repository=='${GITHUB_REPO}'" \
+    --issuer-uri="https://token.actions.githubusercontent.com"
+
+gcloud iam service-accounts add-iam-policy-binding "${SA_EMAIL}" \
+  --role="roles/iam.workloadIdentityUser" \
+  --member="principalSet://iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github-pool/attribute.repository/${GITHUB_REPO}" \
+  --quiet >/dev/null
+
+echo "6) Build e deploy inicial no Cloud Run..."
+IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${SERVICE_NAME}:${IMAGE_TAG}"
+gcloud builds submit ./rss-edu-ai-chatbot-api --tag "${IMAGE_URI}"
+gcloud run services replace rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml --region="${REGION}"
+gcloud run services add-iam-policy-binding "${SERVICE_NAME}" \
+  --region="${REGION}" \
+  --member="allUsers" \
+  --role="roles/run.invoker" --quiet >/dev/null
+
+SERVICE_URL=$(gcloud run services describe "${SERVICE_NAME}" --region="${REGION}" --format="value(status.url)")
+
+echo ""
+echo "=== COPIE PARA GITHUB -> SETTINGS -> SECRETS AND VARIABLES -> ACTIONS ==="
+echo "[SECRETS]"
+echo "GCP_SERVICE_ACCOUNT=${SA_EMAIL}"
+echo "GCP_WORKLOAD_IDENTITY_PROVIDER=projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
+echo ""
+echo "[VARIABLES]"
+echo "API_BASE_URL=${SERVICE_URL}"
+echo ""
+echo "[SWAGGER]"
+echo "SWAGGER_URL=${SERVICE_URL}/api/docs/"

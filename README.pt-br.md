@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/logo-icon.png" alt="RSS Edu AI Chatbot" width="140" />
+  <img src="./rss-edu-ai-chatbot-web/public/img/logo-with-name.png" alt="RSS Edu AI Chatbot" width="240" />
   <h1>RSS Edu AI Chatbot</h1>
   <p><strong>Assistente Educacional Inclusivo com IA (ED) para Alunos com Deficiência Visual e Auditiva — Angular 21, Django 5.2, Google Gemini 2.5 Flash, WCAG 2.1 AAA, Web Speech (STT/TTS) &amp; VLibras</strong></p>
 
@@ -52,7 +52,7 @@ flowchart TD
 
 ### Base Institucional Embarcada na Nuvem + Integração com API Universitária
 
-No protótipo original do TCC, os dados institucionais dependiam do Mockoon local. Para rodar diretamente em **Google Cloud Run** e **GitHub Pages**, o backend agora inclui uma **base institucional rica e embarcada** (`backend/educhatbot/data/institutional_knowledge.json`):
+No protótipo original do TCC, os dados institucionais dependiam do Mockoon local. Para rodar diretamente em **Google Cloud Run** e **GitHub Pages**, o backend agora inclui uma **base institucional rica e embarcada** (`rss-edu-ai-chatbot-api/educhatbot/data/institutional_knowledge.json`):
 - **2 Campi (São Leopoldo e Porto Alegre)** com setores inclusivos (**NAI — Núcleo de Acessibilidade e Inclusão**, Biblioteca Central com Braille/DAISY/NVDA, Secretaria Acadêmica, Financeiro e Laboratórios).
 - **6 Disciplinas** (*Geografia, Matemática, Ciência da Computação / WCAG, Ciências, História e Português*) e **9 Tópicos de Aprofundamento** com resumos simplificados prontos.
 - **6 Temas de Vídeos Educacionais Legendados**.
@@ -75,8 +75,8 @@ docker compose up --build
 ### Opção 2 — Backend e Frontend Separados
 
 ```bash
-# Backend (Python 3.13 + Django 5.2)
-cd backend
+# API (Python 3.13 + Django 5.2)
+cd rss-edu-ai-chatbot-api
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -84,8 +84,8 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
 
-# Frontend (Angular 21)
-cd ../frontend
+# Web (Angular 21)
+cd ../rss-edu-ai-chatbot-web
 npm install
 npm start
 ```
@@ -98,7 +98,7 @@ npm start
 ## ☁️ Deploy no Google Cloud Run + GitHub Pages
 
 1. **Provisionar o Google Cloud Run:**
-   - Execute [`infra/setup-gcp.sh`](./infra/setup-gcp.sh) no Google Cloud Shell (ou consulte [`infra/cloud-run-service.yaml`](./infra/cloud-run-service.yaml)) para habilitar Artifact Registry, Secret Manager (`DJANGO_SECRET_KEY`, `GEMINI_API_KEY`) e Workload Identity Federation.
+   - Execute [`rss-edu-ai-chatbot-api/infra/setup-gcp.sh`](./rss-edu-ai-chatbot-api/infra/setup-gcp.sh) no Google Cloud Shell (ou consulte [`rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml`](./rss-edu-ai-chatbot-api/infra/cloud-run-service.yaml)) para habilitar Artifact Registry, Secret Manager (`rss-edu-ai-django-secret`, `rss-edu-ai-gemini-key`) e Workload Identity Federation.
    - Cadastre `GCP_SERVICE_ACCOUNT` e `GCP_WORKLOAD_IDENTITY_PROVIDER` em **GitHub → Settings → Secrets and variables → Actions → Secrets**.
 2. **Conectar o GitHub Pages ao Cloud Run:**
    - Após o deploy do backend via `.github/workflows/deploy-backend.yml`, salve a URL gerada em **Actions → Variables** como `API_BASE_URL`.
@@ -122,25 +122,31 @@ npm start
 ## 🧪 Qualidade e Testes
 
 ```bash
-# Frontend (Angular 21 + ESLint + Vitest V8 Coverage)
-cd frontend
+# Web (Angular 21 + ESLint + Vitest V8 Coverage)
+cd rss-edu-ai-chatbot-web
 npm run lint
 npm run test:coverage
 npm run build:gh-pages
 
-# Backend (Django 5.2 + Ruff + Pytest Coverage)
-cd backend
+# API (Django 5.2 + Ruff + Pytest Coverage)
+cd rss-edu-ai-chatbot-api
 ruff check .
 pytest --cov=educhatbot --cov-report=term-missing
 ```
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Estrutura do Monorepo
+
+| Módulo | Responsabilidade | Principais Recursos | Documentação |
+| :--- | :--- | :--- | :--- |
+| [`rss-edu-ai-chatbot-api`](./rss-edu-ai-chatbot-api) | API REST (Django 5.2 + DRF) | NLU híbrido (Gemini 2.5 Flash Structured Outputs + fallback PT-BR), base institucional embarcada + suporte a API universitária, recuperação adaptativa, OpenAPI/Swagger UI | [README da API](./rss-edu-ai-chatbot-api/README.md) |
+| [`rss-edu-ai-chatbot-web`](./rss-edu-ai-chatbot-web) | Interface Web Inclusiva (Angular 21) | Alto Contraste WCAG AAA, Web Speech API (STT/TTS), anúncio de foco por teclado (`appFocusTts`), VLibras, Texto Simplificado, selo de transparência de IA, `@rssbr/state-store`, fallback interativo no GitHub Pages | [README do Web](./rss-edu-ai-chatbot-web/README.md) |
+| [`rss-edu-ai-chatbot-api/infra`](./rss-edu-ai-chatbot-api/infra) e [`docker-compose.yml`](./docker-compose.yml) | Orquestração Cloud & Local | Manifesto Google Cloud Run, script `setup-gcp.sh` (WIF), Docker Compose com PostgreSQL + API | — |
 
 ```text
 rss-edu-ai-chatbot/
-├── backend/
+├── rss-edu-ai-chatbot-api/
 │   ├── config/                 # Configurações Django 5.2, URLs, WSGI/ASGI
 │   ├── educhatbot/
 │   │   ├── controllers/        # Endpoints DRF (health, session, ask, feedback, catalog)
@@ -149,15 +155,15 @@ rss-edu-ai-chatbot/
 │   │   ├── serializers/        # Validação de payload e schemas OpenAPI
 │   │   ├── services/           # Chatbot, NLU (Gemini 2.5), Generative, Content, Feedback
 │   │   └── tests/              # Suíte completa em pytest
+│   ├── infra/                  # Manifesto Cloud Run YAML e script setup-gcp.sh (1-click)
 │   ├── Dockerfile              # Container otimizado para Cloud Run (Gunicorn + Whitenoise)
 │   └── requirements.txt
-├── frontend/
-│   ├── public/                 # Ícone RSS e favicons
+├── rss-edu-ai-chatbot-web/
+│   ├── public/                 # Logos RSS e favicons
 │   └── src/app/
 │       ├── core/               # Models, prefs @rssbr/state-store, API, TTS, STT, VLibras, Demo Engine
 │       ├── pages/chat-page/    # Chat inclusivo com ED e modal Sobre o TCC
 │       └── shared/             # FocusTtsDirective e SafeMarkdownPipe
-├── infra/                      # Manifesto Cloud Run YAML e script setup-gcp.sh
 └── .github/workflows/          # CI, deploy GitHub Pages e deploy Cloud Run
 ```
 
