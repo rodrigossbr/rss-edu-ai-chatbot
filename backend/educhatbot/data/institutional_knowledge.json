@@ -1,0 +1,657 @@
+{
+  "instituicao": {
+    "nome": "Universidade Modelo Inclusiva (Campus Demonstrativo TCC)",
+    "site": "https://www.unisinos.br",
+    "nota": "Base institucional estruturada de demonstração com foco em acessibilidade (WCAG 2.1, Libras e tecnologias assistivas). Pode ser substituída por uma API universitária real via EDU_CONTENT_BASE_URL."
+  },
+  "campi": [
+    {
+      "id": "sao-leopoldo",
+      "campus": "São Leopoldo",
+      "aliases": ["sao leopoldo", "sl", "leopoldo"],
+      "locais": [
+        {
+          "id": "biblioteca",
+          "nome": "Biblioteca Central",
+          "aliases": ["biblioteca", "biblio", "acervo", "livros"],
+          "descricao_curta": "Empréstimo de obras físicas e digitais, cabines de estudo e setor de acessibilidade informacional.",
+          "horarios": {
+            "segunda_sexta": "08:00 às 22:00",
+            "sabado": "08:30 às 17:00",
+            "domingo": "Fechado"
+          },
+          "email": "biblioteca.sl@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 1200",
+          "site": "https://www.unisinos.br/biblioteca",
+          "endereco": "Av. Universitária, 950 — Setor B, Térreo",
+          "mapa_url": "https://maps.google.com/?q=Biblioteca+Sao+Leopoldo",
+          "acessibilidade": [
+            "Piso tátil direcional desde a entrada principal até o balcão.",
+            "Estações com leitores de tela NVDA e ampliação de tela.",
+            "Acervo acessível em Braille, áudio DAISY e PDF tagueado sob demanda.",
+            "Atendimento por videochamada com intérprete de Libras mediante agendamento."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como solicitar um livro em formato acessível (Braille, áudio ou PDF acessível)?",
+              "resposta_simplificada": "Envie o título e a disciplina para o e-mail do setor de acessibilidade da biblioteca com 5 dias úteis de antecedência. O material é entregue sem custo."
+            },
+            {
+              "pergunta": "Qual o prazo de empréstimo de livros?",
+              "resposta_simplificada": "Alunos de graduação podem ficar 14 dias com até 7 livros e renovar online pelo portal acadêmico."
+            },
+            {
+              "pergunta": "Posso reservar cabine individual silenciosa para usar leitor de tela?",
+              "resposta_simplificada": "Sim! Há cabines prioritárias com fones de ouvido e software NVDA instaladas no andar térreo."
+            }
+          ]
+        },
+        {
+          "id": "secretaria",
+          "nome": "Secretaria Acadêmica",
+          "aliases": ["secretaria", "atendimento", "matricula", "diploma", "historico"],
+          "descricao_curta": "Matrículas, aproveitamento de disciplinas, atestados, históricos e documentos oficiais.",
+          "horarios": {
+            "segunda_sexta": "08:30 às 20:00",
+            "sabado": "09:00 às 12:30",
+            "domingo": "Fechado"
+          },
+          "email": "secretaria.sl@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 1100",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Universitária, 950 — Prédio Central, Sala 104",
+          "mapa_url": "https://maps.google.com/?q=Secretaria+Academica+Sao+Leopoldo",
+          "acessibilidade": [
+            "Guichê com balcão rebaixado e atendimento prioritário.",
+            "Intérprete de Libras presencial às terças e quintas (14h às 18h) e via vídeo nos demais horários.",
+            "Emissão de comprovantes com fonte ampliada sob solicitação."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como emitir atestado de matrícula ou histórico escolar?",
+              "resposta_simplificada": "Acesse o Portal do Aluno, entre em Documentos Digitais e baixe o PDF com assinatura eletrônica na hora."
+            },
+            {
+              "pergunta": "Como solicitar adaptação pedagógica ou tempo extra em provas?",
+              "resposta_simplificada": "Abra um protocolo no Núcleo de Acessibilidade (NAI) anexando o laudo. A secretaria notifica seus professores automaticamente."
+            }
+          ]
+        },
+        {
+          "id": "acessibilidade",
+          "nome": "Núcleo de Acessibilidade e Inclusão (NAI)",
+          "aliases": ["acessibilidade", "nai", "inclusao", "libras", "interprete", "pcd", "braille"],
+          "descricao_curta": "Apoio pedagógico, intérpretes de Libras, audiodescrição, provas adaptadas e tecnologia assistiva.",
+          "horarios": {
+            "segunda_sexta": "08:00 às 21:00",
+            "sabado": "Plantão online (09:00 às 12:00)",
+            "domingo": "Fechado"
+          },
+          "email": "nai@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 1500 (WhatsApp e Vídeo Libras)",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Universitária, 950 — Prédio A, Sala 108",
+          "mapa_url": "https://maps.google.com/?q=Nucleo+Acessibilidade+Sao+Leopoldo",
+          "acessibilidade": [
+            "Equipe fixa de tradutores e intérpretes de Libras.",
+            "Impressora Braille e laboratório de tecnologia assistiva.",
+            "Acompanhamento individualizado com psicopedagogia inclusiva."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como agendar intérprete de Libras para uma aula ou apresentação de TCC?",
+              "resposta_simplificada": "Preencha o formulário do NAI ou envie mensagem pelo WhatsApp do setor com 48 horas de antecedência informando data, sala e disciplina."
+            },
+            {
+              "pergunta": "O NAI oferece empréstimo de equipamentos assistivos?",
+              "resposta_simplificada": "Sim, disponibiliza lupas eletrônicas, gravadores digitais e linhas Braille para uso durante o semestre."
+            }
+          ]
+        },
+        {
+          "id": "financeiro",
+          "nome": "Atendimento Financeiro e Bolsas",
+          "aliases": ["financeiro", "bolsas", "mensalidade", "prouni", "fies", "boleto"],
+          "descricao_curta": "Mensalidades, negociações, bolsas sociais, PROUNI, FIES e financiamentos.",
+          "horarios": {
+            "segunda_sexta": "08:30 às 19:30",
+            "sabado": "Fechado",
+            "domingo": "Fechado"
+          },
+          "email": "financeiro@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 1300",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Universitária, 950 — Prédio Central, Sala 112",
+          "mapa_url": "https://maps.google.com/?q=Financeiro+Sao+Leopoldo",
+          "acessibilidade": [
+            "Boletos enviados em HTML/PDF compatível com leitores de tela.",
+            "Atendimento acessível via chat textual e vídeo em Libras."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como emitir a segunda via do boleto?",
+              "resposta_simplificada": "Entre no Portal do Aluno, vá em Financeiro e clique em Copiar código de barras ou Baixar PDF acessível."
+            },
+            {
+              "pergunta": "Existem bolsas específicas ou apoio para estudantes com deficiência?",
+              "resposta_simplificada": "Sim, o edital semestral de bolsas filantrópicas inclui critérios de inclusão e apoio a tecnologia assistiva."
+            }
+          ]
+        },
+        {
+          "id": "laboratorios",
+          "nome": "Laboratórios de Informática",
+          "aliases": ["laboratorios", "laboratorio", "lab", "computadores", "informatica"],
+          "descricao_curta": "Salas de computadores para aulas práticas, estudos e desenvolvimento de projetos.",
+          "horarios": {
+            "segunda_sexta": "07:45 às 22:15",
+            "sabado": "08:00 às 16:00",
+            "domingo": "Fechado"
+          },
+          "email": "labs@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 1400",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Universitária, 950 — Bloco C, 2º andar",
+          "mapa_url": "https://maps.google.com/?q=Laboratorios+Sao+Leopoldo",
+          "acessibilidade": [
+            "Mesas reguláveis em altura e teclados ampliados de alto contraste.",
+            "NVDA, ampliador de tela e VLibras Desktop pré-instalados em todas as máquinas."
+          ],
+          "faq": [
+            {
+              "pergunta": "Preciso agendar para usar os laboratórios fora do horário de aula?",
+              "resposta_simplificada": "Não precisa agendar para os laboratórios abertos (C201 e C204); basta apresentar seu cartão estudantil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porto-alegre",
+      "campus": "Porto Alegre",
+      "aliases": ["porto alegre", "poa", "poto alegre"],
+      "locais": [
+        {
+          "id": "biblioteca",
+          "nome": "Biblioteca Campus Porto Alegre",
+          "aliases": ["biblioteca", "biblio", "acervo", "livros"],
+          "descricao_curta": "Acervo multidisciplinar, salas de estudo em grupo e terminais acessíveis.",
+          "horarios": {
+            "segunda_sexta": "08:00 às 21:30",
+            "sabado": "09:00 às 13:00",
+            "domingo": "Fechado"
+          },
+          "email": "biblioteca.poa@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 2200",
+          "site": "https://www.unisinos.br/biblioteca",
+          "endereco": "Av. Dr. Nilo Peçanha, 1600 — 3º andar",
+          "mapa_url": "https://maps.google.com/?q=Biblioteca+Porto+Alegre",
+          "acessibilidade": [
+            "Acesso por elevadores com sinalização em Braille e aviso sonoro.",
+            "Computadores com leitor de tela NVDA e lupa eletrônica.",
+            "Entrega intercampi de materiais em Braille sem custo."
+          ],
+          "faq": [
+            {
+              "pergunta": "Posso retirar livros que pertencem ao campus São Leopoldo?",
+              "resposta_simplificada": "Sim! Solicite a transferência pelo catálogo online; o livro chega em até 2 dias úteis."
+            }
+          ]
+        },
+        {
+          "id": "secretaria",
+          "nome": "Secretaria Acadêmica Porto Alegre",
+          "aliases": ["secretaria", "atendimento", "matricula", "diploma"],
+          "descricao_curta": "Atendimento presencial e digital para matrículas, protocolos e certidões.",
+          "horarios": {
+            "segunda_sexta": "09:00 às 20:00",
+            "sabado": "Fechado",
+            "domingo": "Fechado"
+          },
+          "email": "secretaria.poa@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 2100",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Dr. Nilo Peçanha, 1600 — Térreo",
+          "mapa_url": "https://maps.google.com/?q=Secretaria+Porto+Alegre",
+          "acessibilidade": [
+            "Atendimento prioritário, balcão acessível e chamada visual em painel de alto contraste.",
+            "Intérprete de Libras às quartas (14h às 18h) e sob agendamento."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como agendar atendimento presencial na secretaria?",
+              "resposta_simplificada": "O atendimento pode ser feito por ordem de chegada com prioridade legal ou agendado pelo Portal do Aluno."
+            }
+          ]
+        },
+        {
+          "id": "acessibilidade",
+          "nome": "Núcleo de Acessibilidade (NAI) — Porto Alegre",
+          "aliases": ["acessibilidade", "nai", "inclusao", "libras", "interprete", "pcd"],
+          "descricao_curta": "Suporte a estudantes com deficiência visual, auditiva, motora ou neurodivergência.",
+          "horarios": {
+            "segunda_sexta": "09:00 às 20:00",
+            "sabado": "Fechado",
+            "domingo": "Fechado"
+          },
+          "email": "nai.poa@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 2500",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Dr. Nilo Peçanha, 1600 — Sala 402",
+          "mapa_url": "https://maps.google.com/?q=NAI+Porto+Alegre",
+          "acessibilidade": [
+            "Sala reservada com isolamento acústico e iluminação regulável.",
+            "Atendimento direto em Libras e suporte a leitores de tela."
+          ],
+          "faq": [
+            {
+              "pergunta": "Como solicitar legenda em tempo real ou intérprete em aulas híbridas?",
+              "resposta_simplificada": "Informe seu RA e a grade do semestre ao NAI no início das aulas para alocação contínua."
+            }
+          ]
+        },
+        {
+          "id": "financeiro",
+          "nome": "Financeiro Porto Alegre",
+          "aliases": ["financeiro", "bolsas", "mensalidade", "boleto"],
+          "descricao_curta": "Orientação sobre mensalidades, acordos e programas de bolsas.",
+          "horarios": {
+            "segunda_sexta": "09:00 às 19:00",
+            "sabado": "Fechado",
+            "domingo": "Fechado"
+          },
+          "email": "financeiro.poa@universidade-modelo.edu.br",
+          "telefone": "(51) 3591-1122 — Ramal 2300",
+          "site": "https://www.unisinos.br",
+          "endereco": "Av. Dr. Nilo Peçanha, 1600 — Térreo",
+          "mapa_url": "https://maps.google.com/?q=Financeiro+Porto+Alegre",
+          "acessibilidade": [
+            "Documentos financeiros acessíveis para leitores de tela."
+          ],
+          "faq": [
+            {
+              "pergunta": "Posso parcelar pendências online?",
+              "resposta_simplificada": "Sim, no Portal do Aluno há simulação acessível com opção de Pix ou cartão."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "disciplinas": [
+    {
+      "id": "geografia",
+      "nome": "Geografia",
+      "aliases": ["geo", "geog", "geografia"],
+      "topicos": [
+        {
+          "id": "mapas",
+          "titulo": "Mapas e Elementos Cartográficos",
+          "resumo_simplificado": "Mapas representam espaços reais com título, legenda, escala e orientação.",
+          "exemplo": "Um mapa rodoviário usa legenda de cores para diferenciar estradas asfaltadas e de terra."
+        },
+        {
+          "id": "coordenadas",
+          "titulo": "Coordenadas Geográficas",
+          "resumo_simplificado": "Latitude (Norte/Sul) e Longitude (Leste/Oeste) formam uma grade para localizar qualquer ponto na Terra.",
+          "exemplo": "Porto Alegre fica perto de 30° Sul e 51° Oeste."
+        },
+        {
+          "id": "escala",
+          "titulo": "Escala Cartográfica",
+          "resumo_simplificado": "Indica quantas vezes o terreno real foi reduzido para caber no mapa.",
+          "exemplo": "Na escala 1:100.000, 1 cm no mapa equivale a 1 km na realidade."
+        },
+        {
+          "id": "climas",
+          "titulo": "Climas da Terra",
+          "resumo_simplificado": "Padrões de temperatura e chuva que variam por latitude, altitude e proximidade do mar.",
+          "exemplo": "O clima equatorial é quente e úmido o ano todo; o polar tem temperaturas abaixo de zero."
+        }
+      ]
+    },
+    {
+      "id": "matematica",
+      "nome": "Matemática",
+      "aliases": ["mat", "matematica", "matemática"],
+      "topicos": [
+        {
+          "id": "equacoes",
+          "titulo": "Equações do 1º Grau",
+          "resumo_simplificado": "Igualdades com uma incógnita elevada a 1, resolvidas isolando o valor de x.",
+          "exemplo": "x + 5 = 12 → x = 12 - 5 → x = 7."
+        },
+        {
+          "id": "porcentagem",
+          "titulo": "Porcentagem",
+          "resumo_simplificado": "Mostra uma parte de um total dividido em 100 partes iguais.",
+          "exemplo": "20% de R$ 150,00 é igual a R$ 30,00."
+        },
+        {
+          "id": "geometria",
+          "titulo": "Geometria Básica",
+          "resumo_simplificado": "Estuda formas, perímetros (contorno) e áreas (superfície).",
+          "exemplo": "Área de um retângulo de 5 m por 3 m = 15 m²."
+        }
+      ]
+    },
+    {
+      "id": "computacao",
+      "nome": "Ciência da Computação",
+      "aliases": ["computacao", "computação", "algoritmos", "programacao", "ti", "acessibilidade web"],
+      "topicos": [
+        {
+          "id": "algoritmos",
+          "titulo": "Algoritmos e Lógica",
+          "resumo_simplificado": "Sequência finita e clara de passos para resolver um problema.",
+          "exemplo": "Uma receita de bolo ou a busca binária em uma lista ordenada."
+        },
+        {
+          "id": "wcag",
+          "titulo": "Acessibilidade Web (WCAG 2.1)",
+          "resumo_simplificado": "Quatro princípios (POUR): Perceptível, Operável, Compreensível e Robusto.",
+          "exemplo": "Textos alternativos em imagens, contraste mínimo 4.5:1 e navegação completa via Tab."
+        },
+        {
+          "id": "ia-etica",
+          "titulo": "IA Generativa e Transparência",
+          "resumo_simplificado": "Modelos de linguagem geram textos prováveis e exigem sinalização clara de origem para evitar desinformação.",
+          "exemplo": "Rotular respostas geradas por IA e priorizar bases oficiais verificadas."
+        }
+      ]
+    },
+    {
+      "id": "ciencias",
+      "nome": "Ciências e Biologia",
+      "aliases": ["ciencias", "ciências", "biologia", "cien"],
+      "topicos": [
+        {
+          "id": "fotossintese",
+          "titulo": "Fotossíntese",
+          "resumo_simplificado": "Plantas usam luz solar, água e gás carbônico para produzir glicose e liberar oxigênio.",
+          "exemplo": "Folhas verdes contêm clorofila, que absorve a luz do Sol."
+        },
+        {
+          "id": "ciclo-agua",
+          "titulo": "Ciclo da Água",
+          "resumo_simplificado": "A água evapora, forma nuvens (condensação) e cai como chuva (precipitação).",
+          "exemplo": "A água dos oceanos sobe em vapor e abastece rios após chover."
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "nome": "História",
+      "aliases": ["historia", "história", "hist"],
+      "topicos": [
+        {
+          "id": "independencia",
+          "titulo": "Independência do Brasil",
+          "resumo_simplificado": "Em 7 de setembro de 1822, o Brasil rompeu o vínculo colonial com Portugal.",
+          "exemplo": "Dom Pedro I tornou-se o primeiro imperador do Brasil."
+        },
+        {
+          "id": "republica",
+          "titulo": "Proclamação da República",
+          "resumo_simplificado": "Em 15 de novembro de 1889, o país deixou de ser monarquia e passou a ser república.",
+          "exemplo": "Marechal Deodoro da Fonseca liderou o movimento no Rio de Janeiro."
+        }
+      ]
+    },
+    {
+      "id": "portugues",
+      "nome": "Português",
+      "aliases": ["portugues", "português", "port", "pt", "redacao"],
+      "topicos": [
+        {
+          "id": "interpretacao",
+          "titulo": "Interpretação de Texto",
+          "resumo_simplificado": "Identificar a ideia principal, o objetivo do autor e informações implícitas no texto.",
+          "exemplo": "Reler o primeiro e o último parágrafo ajuda a localizar a tese central."
+        },
+        {
+          "id": "redacao",
+          "titulo": "Estrutura de Redação",
+          "resumo_simplificado": "Organize o texto em introdução (tema), desenvolvimento (argumentos) e conclusão (síntese).",
+          "exemplo": "Frases curtas e diretas melhoram a clareza para todos os leitores."
+        }
+      ]
+    }
+  ],
+  "aprofundamentos": [
+    {
+      "id": "escala",
+      "aliases": ["escala", "escala cartografica", "escala cartográfica"],
+      "topico": "Escala Cartográfica",
+      "disciplina": "Geografia",
+      "descricao": "A escala cartográfica expressa a proporção matemática entre uma distância medida no mapa e a distância real correspondente na superfície da Terra.",
+      "resumo_simplificado": "A escala diz quantas vezes um lugar real foi encolhido para caber no desenho do mapa. Quanto maior o número depois dos dois pontos, menos detalhes aparecem.",
+      "detalhamento": {
+        "etapas": [
+          "Identifique se a escala é numérica (ex.: 1:50.000) ou gráfica (uma régua desenhada).",
+          "Na escala numérica, 1 cm no mapa equivale ao número à direita em centímetros reais.",
+          "Para converter centímetros para quilômetros, corte 5 zeros (ex.: 100.000 cm = 1 km)."
+        ],
+        "curiosidades": [
+          "Mapas de bairros usam escala grande (muitos detalhes, ex.: 1:5.000); mapas-múndi usam escala pequena (poucos detalhes, ex.: 1:50.000.000)."
+        ],
+        "referencias": [
+          { "titulo": "IBGE — Noções Básicas de Cartografia", "url": "https://atlasescolar.ibge.gov.br/" }
+        ]
+      }
+    },
+    {
+      "id": "coordenadas",
+      "aliases": ["coordenadas", "coordenadas geograficas", "latitude", "longitude"],
+      "topico": "Coordenadas Geográficas (Latitude e Longitude)",
+      "disciplina": "Geografia",
+      "descricao": "Sistema de linhas imaginárias composto por paralelos (latitude) e meridianos (longitude) usado para localizar qualquer ponto no planeta com precisão.",
+      "resumo_simplificado": "Imagine uma tabela gigante em volta da Terra: a latitude diz se um lugar está ao Norte ou Sul da Linha do Equador, e a longitude diz se está a Leste ou Oeste de Greenwich.",
+      "detalhamento": {
+        "etapas": [
+          "Localize a latitude (0° no Equador até 90° Norte ou Sul).",
+          "Localize a longitude (0° em Greenwich até 180° Leste ou Oeste).",
+          "Cruze as duas linhas para encontrar o endereço exato no GPS ou mapa."
+        ],
+        "curiosidades": [
+          "O sistema GPS do celular calcula sua posição usando exatamente latitude e longitude."
+        ],
+        "referencias": [
+          { "titulo": "IBGE — Atlas Geográfico Escolar", "url": "https://atlasescolar.ibge.gov.br/" }
+        ]
+      }
+    },
+    {
+      "id": "mapas",
+      "aliases": ["mapas", "elementos do mapa", "cartografia"],
+      "topico": "Mapas e Elementos Cartográficos",
+      "disciplina": "Geografia",
+      "descricao": "Mapas são representações reduzidas da superfície terrestre. Para lê-los corretamente, observamos título, legenda, escala, orientação e fonte.",
+      "resumo_simplificado": "Todo mapa tem 5 pistas principais: título (o assunto), legenda (o que cada símbolo significa), escala (o tamanho real), rosa dos ventos (onde fica o Norte) e fonte (quem fez).",
+      "detalhamento": {
+        "etapas": [
+          "Leia o título e a fonte para saber qual região e período o mapa mostra.",
+          "Consulte a legenda para decodificar cores, linhas e ícones.",
+          "Use a rosa dos ventos para se orientar e a escala para calcular distâncias."
+        ],
+        "curiosidades": [
+          "Mapas táteis em relevo permitem que estudantes cegos explorem fronteiras e relevo pelo tato."
+        ],
+        "referencias": [
+          { "titulo": "IBGE — Cartografia Escolar", "url": "https://atlasescolar.ibge.gov.br/" }
+        ]
+      }
+    },
+    {
+      "id": "climas",
+      "aliases": ["climas", "climas da terra", "clima"],
+      "topico": "Climas da Terra",
+      "disciplina": "Geografia",
+      "descricao": "Os climas resultam da interação prolongada entre temperatura, umidade, latitude, altitude, relevo, massas de ar e correntes marítimas.",
+      "resumo_simplificado": "Tempo é como está o céu hoje; clima é o padrão de calor e chuva de um lugar ao longo de muitos anos. Perto do Equador faz mais calor; no alto de montanhas e nos polos faz mais frio.",
+      "detalhamento": {
+        "etapas": [
+          "Observe a latitude: regiões equatoriais recebem mais sol durante o ano.",
+          "Considere a altitude: a cada 1.000 metros de subida, a temperatura cai cerca de 6 °C.",
+          "Avalie proximidade do mar (maritimidade suaviza variações térmicas)."
+        ],
+        "curiosidades": [
+          "O Brasil possui seis tipos climáticos principais, do equatorial amazônico ao subtropical no Sul."
+        ],
+        "referencias": [
+          { "titulo": "INMET — Instituto Nacional de Meteorologia", "url": "https://portal.inmet.gov.br/" }
+        ]
+      }
+    },
+    {
+      "id": "equacoes",
+      "aliases": ["equacoes", "equação", "equacoes de 1 grau", "equacoes do 1 grau"],
+      "topico": "Equações do 1º Grau",
+      "disciplina": "Matemática",
+      "descricao": "Expressões matemáticas de igualdade onde a incógnita tem expoente 1, usadas para modelar situações cotidianas e encontrar valores desconhecidos.",
+      "resumo_simplificado": "Pense numa balança equilibrada: tudo o que você tira ou coloca de um lado precisa fazer igual do outro, até deixar o x sozinho.",
+      "detalhamento": {
+        "etapas": [
+          "Separe os termos com x de um lado da igualdade e os números puros do outro.",
+          "Ao trocar um termo de lado, inverta a operação (+ vira -, × vira ÷).",
+          "Resolva a operação final e confira substituindo o valor encontrado na equação original."
+        ],
+        "curiosidades": [
+          "Exemplo passo a passo: 2x + 4 = 10 → 2x = 6 → x = 3."
+        ],
+        "referencias": [
+          { "titulo": "Khan Academy — Equações Lineares", "url": "https://pt.khanacademy.org/math/algebra" }
+        ]
+      }
+    },
+    {
+      "id": "porcentagem",
+      "aliases": ["porcentagem", "percentual", "desconto"],
+      "topico": "Porcentagem",
+      "disciplina": "Matemática",
+      "descricao": "Razão centesimal (por 100) usada em descontos, juros, estatísticas e comparações proporcionais.",
+      "resumo_simplificado": "Porcentagem significa 'a cada 100'. Para achar 10% de qualquer número, basta dividir por 10; para 20%, dobre o valor de 10%.",
+      "detalhamento": {
+        "etapas": [
+          "Converta o percentual em fração (ex.: 25% = 25/100 = 0,25).",
+          "Multiplique pelo valor total.",
+          "Some (em acréscimos) ou subtraia (em descontos) do valor original."
+        ],
+        "curiosidades": [
+          "Dica rápida: 15% de 200 é 10% (20) + 5% (10) = 30."
+        ],
+        "referencias": [
+          { "titulo": "Khan Academy — Porcentagens", "url": "https://pt.khanacademy.org/math" }
+        ]
+      }
+    },
+    {
+      "id": "fotossintese",
+      "aliases": ["fotossintese", "fotossíntese"],
+      "topico": "Fotossíntese",
+      "disciplina": "Ciências e Biologia",
+      "descricao": "Processo bioquímico no qual plantas, algas e cianobactérias convertem energia solar, água e gás carbônico em glicose e oxigênio.",
+      "resumo_simplificado": "É a 'cozinha solar' das plantas: elas pegam água pelas raízes, gás carbônico do ar e luz do Sol nas folhas para fabricar seu próprio alimento e devolver oxigênio para nós.",
+      "detalhamento": {
+        "etapas": [
+          "Fase clara: a clorofila absorve luz solar nos tilacoides e produz energia química (ATP/NADPH).",
+          "Fase escura (Ciclo de Calvin): usa essa energia no estroma para transformar CO₂ em glicose."
+        ],
+        "curiosidades": [
+          "Equação simplificada: 6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂.",
+          "A maior parte do oxigênio liberado no planeta vem de algas marinhas (fitoplâncton)."
+        ],
+        "referencias": [
+          { "titulo": "Khan Academy — Fotossíntese", "url": "https://pt.khanacademy.org/science/biology/photosynthesis" }
+        ]
+      }
+    },
+    {
+      "id": "wcag",
+      "aliases": ["wcag", "acessibilidade", "acessibilidade web", "inclusao digital"],
+      "topico": "Acessibilidade Web (WCAG 2.1)",
+      "disciplina": "Ciência da Computação",
+      "descricao": "Conjunto internacional de diretrizes do W3C que orientam a construção de sites e aplicativos utilizáveis por pessoas com deficiência visual, auditiva, motora ou cognitiva.",
+      "resumo_simplificado": "Um site acessível segue 4 regras simples: todo mundo consegue perceber o conteúdo (texto/áudio/Libras), operar sem mouse (só teclado), entender a linguagem e usar com leitores de tela.",
+      "detalhamento": {
+        "etapas": [
+          "Perceptível: use alt em imagens, legendas, Libras e contraste mínimo de 4.5:1 (AA) ou 7:1 (AAA).",
+          "Operável: garanta foco visível e navegação completa por Tab, Shift+Tab e Enter.",
+          "Compreensível: escreva rótulos claros e ofereça linguagem simplificada.",
+          "Robusto: use HTML semântico e atributos ARIA (aria-live, aria-pressed, role)."
+        ],
+        "curiosidades": [
+          "No Brasil, a Lei Brasileira de Inclusão (Lei nº 13.146/2015) torna a acessibilidade digital um direito garantido."
+        ],
+        "referencias": [
+          { "titulo": "W3C — Web Content Accessibility Guidelines (WCAG) 2.1", "url": "https://www.w3.org/TR/WCAG21/" }
+        ]
+      }
+    },
+    {
+      "id": "algoritmos",
+      "aliases": ["algoritmos", "algoritmo", "logica de programacao"],
+      "topico": "Algoritmos e Lógica de Programação",
+      "disciplina": "Ciência da Computação",
+      "descricao": "Um algoritmo é um conjunto ordenado e finito de instruções bem definidas que transforma uma entrada em uma saída desejada.",
+      "resumo_simplificado": "É um passo a passo organizado para resolver uma tarefa — como seguir instruções para fazer café ou encontrar um nome na agenda do celular.",
+      "detalhamento": {
+        "etapas": [
+          "Entenda claramente os dados de entrada e o resultado esperado.",
+          "Quebre o problema grande em etapas pequenas e sem ambiguidade.",
+          "Teste com casos comuns e casos de borda (ex.: lista vazia)."
+        ],
+        "curiosidades": [
+          "A busca binária encontra 1 item entre 1 milhão de registros ordenados em no máximo 20 comparações."
+        ],
+        "referencias": [
+          { "titulo": "Khan Academy — Algoritmos", "url": "https://pt.khanacademy.org/computing/computer-science/algorithms" }
+        ]
+      }
+    }
+  ],
+  "videos": [
+    {
+      "assunto": "geografia",
+      "tags": ["geografia", "mapas", "coordenadas", "escala", "climas"],
+      "titulo": "Cartografia, Escalas e Coordenadas Geográficas",
+      "url": "https://www.youtube.com/results?search_query=cartografia+escalas+coordenadas+geograficas+legendado",
+      "descricao": "Aulas com legendas ocultas (CC) sobre leitura de mapas, latitude, longitude e escalas."
+    },
+    {
+      "assunto": "matematica",
+      "tags": ["matematica", "equacoes", "porcentagem", "geometria"],
+      "titulo": "Equações do 1º Grau e Porcentagem Passo a Passo",
+      "url": "https://www.youtube.com/results?search_query=equacoes+primeiro+grau+porcentagem+khan+academy+portugues",
+      "descricao": "Explicações didáticas com exemplos visuais e legendas em português."
+    },
+    {
+      "assunto": "ciencias",
+      "tags": ["ciencias", "biologia", "fotossintese", "agua"],
+      "titulo": "Fotossíntese e Ciclo da Água Explicados",
+      "url": "https://www.youtube.com/results?search_query=fotossintese+explicacao+simples+legendado",
+      "descricao": "Vídeos introdutórios com ilustrações claras e legendas."
+    },
+    {
+      "assunto": "historia",
+      "tags": ["historia", "brasil", "independencia", "republica"],
+      "titulo": "História do Brasil: Independência e República",
+      "url": "https://www.youtube.com/results?search_query=independencia+do+brasil+resumo+legendado",
+      "descricao": "Linha do tempo acessível dos principais marcos históricos do Brasil."
+    },
+    {
+      "assunto": "computacao",
+      "tags": ["computacao", "algoritmos", "wcag", "acessibilidade", "libras", "ia"],
+      "titulo": "Acessibilidade Web (WCAG) e Algoritmos",
+      "url": "https://www.youtube.com/results?search_query=acessibilidade+web+wcag+leitor+de+tela+portugues",
+      "descricao": "Conteúdos sobre design inclusivo, leitores de tela e fundamentos de computação."
+    },
+    {
+      "assunto": "portugues",
+      "tags": ["portugues", "redacao", "interpretacao"],
+      "titulo": "Interpretação de Texto e Redação Clara",
+      "url": "https://www.youtube.com/results?search_query=interpretacao+de+texto+dicas+legendado",
+      "descricao": "Estratégias práticas para leitura ativa e escrita estruturada."
+    }
+  ]
+}

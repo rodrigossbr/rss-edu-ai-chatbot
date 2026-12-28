@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>RSS Edu AI Chatbot — Assistente Educacional Inclusivo</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta
+      name="description"
+      content="Chatbot educacional inclusivo com Inteligência Artificial voltado a estudantes com deficiência visual e auditiva — WCAG 2.1, VLibras, Web Speech API (TTS/STT), Alto Contraste e Transparência de IA (TCC Unisinos 2025)."
+    />
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon.png" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+
+    <div vw class="enabled">
+      <div vw-access-button class="active" aria-label="Ativar intérprete virtual VLibras"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  </body>
+</html>

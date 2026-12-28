@@ -1,0 +1,17 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4.0
+django-cors-headers>=4.7,<5.0
+drf-spectacular>=0.28,<0.29
+drf-spectacular-sidecar>=2025.9
+google-genai>=1.20,<2.0
+pydantic>=2.11,<3.0
+python-dotenv>=1.1,<2.0
+dj-database-url>=2.3,<4.0
+psycopg[binary]>=3.2,<4.0
+gunicorn>=23.0,<24.0
+whitenoise>=6.9,<7.0
+httpx>=0.28,<1.0
+pytest>=8.3,<9.0
+pytest-django>=4.11,<5.0
+pytest-cov>=6.1,<7.0
+ruff>=0.11,<1.0
