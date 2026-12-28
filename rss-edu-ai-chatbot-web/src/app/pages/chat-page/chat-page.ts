@@ -94,7 +94,7 @@ export class ChatPageComponent implements OnInit {
   }
 
   public ngOnInit(): void {
-    this.vlibras.init();
+    void this.vlibras.init();
     void this.api.initialize();
   }
 
@@ -155,8 +155,13 @@ export class ChatPageComponent implements OnInit {
     this.tts.speak(`${prefix}${message.text}`, this.prefs.ttsRate(), message.id);
   }
 
+  protected onOpenVlibras(): void {
+    void this.vlibras.openWidget();
+    this.announce('Abrindo painel do intérprete virtual VLibras. Clique em qualquer texto para traduzir.');
+  }
+
   protected onTranslateLibras(element: HTMLElement | null, message: ChatMessage): void {
-    this.vlibras.translateElement(element, message.text);
+    void this.vlibras.translateElement(element, message.text);
     this.announce('Enviando mensagem para o intérprete virtual VLibras.');
   }
 

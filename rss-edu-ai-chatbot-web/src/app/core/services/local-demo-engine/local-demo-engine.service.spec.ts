@@ -79,6 +79,14 @@ describe('LocalDemoEngineService', () => {
     const engine = TestBed.inject(LocalDemoEngineService);
     const sid = engine.nextSessionId();
 
+    const simpLib = engine.ask({ text: 'horários da biblioteca em São Leopoldo', session_id: sid, simplify: true, last_messages: [] });
+    expect(simpLib.simplified).toBe(true);
+    expect(simpLib.ai_generated).toBe(false);
+    expect(simpLib.answer).toContain('São Leopoldo');
+
+    const simpNai = engine.ask({ text: 'NAI acessibilidade', session_id: sid, simplify: true, last_messages: [] });
+    expect(simpNai.answer).toContain('NAI');
+
     const simpTopic = engine.ask({ text: 'escala cartográfica', session_id: sid, simplify: true, last_messages: [] });
     expect(simpTopic.simplified).toBe(true);
     expect(simpTopic.ai_generated).toBe(false);

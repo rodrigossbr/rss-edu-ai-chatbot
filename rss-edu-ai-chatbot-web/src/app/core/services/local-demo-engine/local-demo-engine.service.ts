@@ -311,6 +311,21 @@ export class LocalDemoEngineService {
   }
 
   private resolveSimplifiedTopic(norm: string): string | null {
+    if (norm.includes('biblioteca') || norm.includes('braille')) {
+      const isPoa = norm.includes('porto alegre') || norm.includes('poa');
+      return (
+        `✨ **Versão Simplificada — Biblioteca (${isPoa ? 'Porto Alegre' : 'São Leopoldo'})**\n\n` +
+        `• **Horário:** segunda a sexta das ${isPoa ? '08h às 21h30' : '08h às 22h'} e sábado pela manhã.\n` +
+        '• **Acessibilidade:** piso tátil, elevadores em Braille, computadores com leitor de tela NVDA e livros em Braille ou áudio DAISY gratuitos.'
+      );
+    }
+    if (norm.includes('nai') || (norm.includes('acessibilidade') && !norm.includes('wcag'))) {
+      return (
+        '✨ **Versão Simplificada — NAI (Acessibilidade)**\n\n' +
+        '• O NAI oferece **intérprete de Libras**, provas adaptadas, audiodescrição e materiais acessíveis.\n' +
+        '• **Atendimento:** segunda a sexta (08h às 21h) pelo e-mail **nai@universidade-modelo.edu.br**.'
+      );
+    }
     if (norm.includes('escala')) {
       return (
         '✨ **Versão Simplificada — Escala Cartográfica**\n\n' +

@@ -18,6 +18,7 @@ describe('ChatPageComponent', () => {
   let listeningSignal: ReturnType<typeof signal<boolean>>;
   let finalTranscriptSignal: ReturnType<typeof signal<string>>;
   let toggleSttSpy: ReturnType<typeof vi.fn>;
+  let openVlibrasSpy: ReturnType<typeof vi.fn>;
   let translateSpy: ReturnType<typeof vi.fn>;
 
   const queryEl = (root: HTMLElement, selector: string): HTMLElement => {
@@ -37,7 +38,8 @@ describe('ChatPageComponent', () => {
     listeningSignal = signal(false);
     finalTranscriptSignal = signal('');
     toggleSttSpy = vi.fn();
-    translateSpy = vi.fn();
+    openVlibrasSpy = vi.fn().mockResolvedValue(undefined);
+    translateSpy = vi.fn().mockResolvedValue(undefined);
 
     TestBed.configureTestingModule({
       imports: [ChatPageComponent],
@@ -87,7 +89,8 @@ describe('ChatPageComponent', () => {
         {
           provide: VlibrasService,
           useValue: {
-            init: vi.fn(),
+            init: vi.fn().mockResolvedValue(undefined),
+            openWidget: openVlibrasSpy,
             translateElement: translateSpy,
           },
         },
@@ -105,6 +108,10 @@ describe('ChatPageComponent', () => {
     expect(host.textContent).toContain('RSS Edu AI Chatbot');
     expect(host.textContent).toContain('ED');
 
+    // Welcome message has Ouvir + Ver em Libras buttons immediately, and top bar has Abrir VLibras
+    queryEl(host, 'button[aria-label="Abrir painel do intérprete virtual VLibras"]').click();
+    expect(openVlibrasSpy).toHaveBeenCalledTimes(1);
+
     // Voice transcript populates draft input
     finalTranscriptSignal.set('Quais os horários da biblioteca?');
     TestBed.tick();
@@ -118,9 +125,12 @@ describe('ChatPageComponent', () => {
     expect(api.ask).toHaveBeenCalledWith('Quais os horários da biblioteca?', false, expect.any(Array));
     expect(host.textContent).toContain('Texto gerado por IA generativa');
 
-    // Speak message with AI transparency prefix and then stop
-    const speakBtn = queryEl(host, 'button[aria-label="Ouvir esta resposta em voz alta"]');
-    speakBtn.click();
+    // Speak the AI-generated response (second Ouvir button, since welcome message also has Ouvir)
+    const speakButtons = host.querySelectorAll<HTMLButtonElement>(
+      'button[aria-label="Ouvir esta resposta em voz alta"]',
+    );
+    expect(speakButtons.length).toBe(2);
+    speakButtons.item(1).click();
     expect(speakSpy).toHaveBeenCalledWith(
       expect.stringContaining('Aviso de transparência: texto gerado por inteligência artificial'),
       prefs.ttsRate(),
@@ -135,7 +145,7 @@ describe('ChatPageComponent', () => {
     expect(stopSpy).toHaveBeenCalled();
 
     // VLibras trigger
-    queryEl(host, 'button[aria-label*="VLibras"]').click();
+    queryEl(host, 'button[aria-label="Traduzir esta resposta em Libras usando VLibras"]').click();
     expect(translateSpy).toHaveBeenCalled();
 
     // Feedback positive & negative

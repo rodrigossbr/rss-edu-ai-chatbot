@@ -185,6 +185,15 @@
         </select>
       </label>
 
+      <button
+        type="button"
+        class="a11y-chip"
+        (click)="onOpenVlibras()"
+        aria-label="Abrir painel do intérprete virtual VLibras"
+      >
+        🤟 Abrir VLibras
+      </button>
+
       <button type="button" class="a11y-chip a11y-chip--reset" (click)="onNewConversation()">
         ↺ Nova Conversa
       </button>
@@ -251,7 +260,7 @@
 
             <div #msgBody class="msg__body" [innerHTML]="msg.text | safeMarkdown"></div>
 
-            @if (msg.role === 'bot' && msg.id !== 'welcome-ed') {
+            @if (msg.role === 'bot') {
               <div class="msg__actions" role="group" aria-label="Ações de acessibilidade e avaliação">
                 @if (tts.supported()) {
                   <button
@@ -277,40 +286,42 @@
                   🤟 Ver em Libras
                 </button>
 
-                @if (!msg.simplified) {
-                  <button
-                    type="button"
-                    class="msg-action"
-                    [disabled]="isSending()"
-                    (click)="onSimplifyMessage(msg)"
-                    aria-label="Gerar versão simplificada desta resposta"
-                  >
-                    ✨ Simplificar
-                  </button>
-                }
+                @if (msg.id !== 'welcome-ed') {
+                  @if (!msg.simplified) {
+                    <button
+                      type="button"
+                      class="msg-action"
+                      [disabled]="isSending()"
+                      (click)="onSimplifyMessage(msg)"
+                      aria-label="Gerar versão simplificada desta resposta"
+                    >
+                      ✨ Simplificar
+                    </button>
+                  }
 
-                <div class="msg__feedback">
-                  <button
-                    type="button"
-                    class="msg-action"
-                    [class.is-selected]="msg.feedbackGiven === 'up'"
-                    [attr.aria-pressed]="msg.feedbackGiven === 'up'"
-                    (click)="onFeedback(msg, true)"
-                    aria-label="Marcar resposta como útil"
-                  >
-                    👍 Útil
-                  </button>
-                  <button
-                    type="button"
-                    class="msg-action"
-                    [class.is-selected-neg]="msg.feedbackGiven === 'down'"
-                    [attr.aria-pressed]="msg.feedbackGiven === 'down'"
-                    (click)="onFeedback(msg, false)"
-                    aria-label="Marcar resposta como não útil para receber explicação adaptada"
-                  >
-                    👎 Não gostei
-                  </button>
-                </div>
+                  <div class="msg__feedback">
+                    <button
+                      type="button"
+                      class="msg-action"
+                      [class.is-selected]="msg.feedbackGiven === 'up'"
+                      [attr.aria-pressed]="msg.feedbackGiven === 'up'"
+                      (click)="onFeedback(msg, true)"
+                      aria-label="Marcar resposta como útil"
+                    >
+                      👍 Útil
+                    </button>
+                    <button
+                      type="button"
+                      class="msg-action"
+                      [class.is-selected-neg]="msg.feedbackGiven === 'down'"
+                      [attr.aria-pressed]="msg.feedbackGiven === 'down'"
+                      (click)="onFeedback(msg, false)"
+                      aria-label="Marcar resposta como não útil para receber explicação adaptada"
+                    >
+                      👎 Não gostei
+                    </button>
+                  </div>
+                }
               </div>
             }
           </div>

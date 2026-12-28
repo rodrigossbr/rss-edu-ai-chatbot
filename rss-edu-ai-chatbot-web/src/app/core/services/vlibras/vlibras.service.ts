@@ -16,8 +16,9 @@ export class VlibrasService {
   public readonly lastTranslatedText = signal<string | null>(null);
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private loadingPromise: Promise<void> | null = null;
 
-  public init(): void {
+  public async init(): Promise<void> {
     if (!this.isBrowser) {
       return;
     }
@@ -28,35 +29,80 @@ export class VlibrasService {
       return;
     }
 
+    if (!win.VLibras) {
+      await this.ensureScriptLoaded();
+    }
+
     if (win.VLibras) {
-      new win.VLibras.Widget({
-        rootPath: 'https://vlibras.gov.br/app/',
-        personalization: 'https://vlibras.gov.br/config/configs.json',
-        opacity: 0.85,
-        position: 'R',
-        avatar: 'hosana',
-      });
+      new win.VLibras.Widget('https://vlibras.gov.br/app');
       win.__rssVlibrasInitialized = true;
       this.initialized.set(true);
     }
   }
 
-  public translateElement(element: HTMLElement | null, plainText: string): void {
+  public async openWidget(): Promise<void> {
     if (!this.isBrowser) {
       return;
     }
-
-    this.init();
-    this.lastTranslatedText.set(plainText);
-
+    await this.init();
     const accessBtn = document.querySelector<HTMLElement>('[vw-access-button]');
     const wrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
     if (accessBtn && !wrapper?.classList.contains('active')) {
       accessBtn.click();
     }
+  }
+
+  public async translateElement(element: HTMLElement | null, plainText: string): Promise<void> {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    await this.init();
+    this.lastTranslatedText.set(plainText);
+
+    const accessBtn = document.querySelector<HTMLElement>('[vw-access-button]');
+    const wrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
+    const wasClosed = !wrapper?.classList.contains('active');
+
+    if (accessBtn && wasClosed) {
+      accessBtn.click();
+    }
 
     if (element) {
-      element.click();
+      if (wasClosed) {
+        await this.delay(450);
+      }
+      element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     }
+  }
+
+  private ensureScriptLoaded(): Promise<void> {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src*="vlibras-plugin.js"]',
+    );
+    if (existing) {
+      return Promise.resolve();
+    }
+
+    this.loadingPromise ??= new Promise<void>((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.async = true;
+      script.onload = () => {
+        resolve();
+      };
+      script.onerror = () => {
+        resolve();
+      };
+      document.body.appendChild(script);
+    });
+
+    return this.loadingPromise;
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      setTimeout(resolve, ms);
+    });
   }
 }
