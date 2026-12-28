@@ -20,33 +20,20 @@ export class ChatbotApiService {
   private readonly http = inject(HttpClient);
   private readonly localDemo = inject(LocalDemoEngineService);
   private readonly apiBaseUrl = this.sanitizeBaseUrl(environment.apiBaseUrl);
+  private initPromise: Promise<void> | null = null;
 
   public get swaggerDocsUrl(): string | null {
     return this.apiBaseUrl ? `${this.apiBaseUrl}/api/docs/` : null;
   }
 
-  public async initialize(): Promise<void> {
+  public initialize(): Promise<void> {
     if (!this.apiBaseUrl) {
       this.activateLocalDemo();
-      return;
+      return Promise.resolve();
     }
 
-    try {
-      const health = await firstValueFrom(
-        this.http.get<HealthResponsePayload>(`${this.apiBaseUrl}/api/health`).pipe(timeout(4000)),
-      );
-      this.healthInfo.set(health);
-      this.connectionMode.set('cloud-run');
-
-      const session = await firstValueFrom(
-        this.http
-          .get<{ readonly session_id: number }>(`${this.apiBaseUrl}/api/session`)
-          .pipe(timeout(4000)),
-      );
-      this.sessionId.set(session.session_id);
-    } catch {
-      this.activateLocalDemo();
-    }
+    this.initPromise ??= this.connectToCloudRun();
+    return this.initPromise;
   }
 
   public async ask(
@@ -54,6 +41,10 @@ export class ChatbotApiService {
     simplify: boolean,
     lastMessages: readonly { readonly role: 'user' | 'bot'; readonly text: string }[],
   ): Promise<AskResponsePayload> {
+    if (this.connectionMode() === 'checking' && this.initPromise) {
+      await this.initPromise;
+    }
+
     const payload: AskRequestPayload = {
       text,
       session_id: this.sessionId(),
@@ -107,6 +98,25 @@ export class ChatbotApiService {
 
   public resetSession(): void {
     this.sessionId.set(this.localDemo.nextSessionId());
+  }
+
+  private async connectToCloudRun(): Promise<void> {
+    try {
+      const health = await firstValueFrom(
+        this.http.get<HealthResponsePayload>(`${this.apiBaseUrl}/api/health`).pipe(timeout(18000)),
+      );
+      this.healthInfo.set(health);
+      this.connectionMode.set('cloud-run');
+
+      const session = await firstValueFrom(
+        this.http
+          .get<{ readonly session_id: number }>(`${this.apiBaseUrl}/api/session`)
+          .pipe(timeout(10000)),
+      );
+      this.sessionId.set(session.session_id);
+    } catch {
+      this.activateLocalDemo();
+    }
   }
 
   private activateLocalDemo(): void {

@@ -49,7 +49,7 @@ class ChatbotService:
         clean_input = (user_input or "").strip()
         history = last_messages or []
 
-        # 1. Direct simplification mode (highest priority)
+        # 1. Direct simplification mode (highest priority — preserves institutional facts)
         if simplify:
             topic_data = self.content_service.get_aprofundamento(clean_input)
             if topic_data and topic_data.get("resumo_simplificado"):
@@ -65,9 +65,24 @@ class ChatbotService:
                     "recovery_applied": False,
                 }
 
+            nlu_simple = self.nlu_service.analyze_text(clean_input, raw_user_message=clean_input)
+            simple_intent = nlu_simple.get("intent", "desconhecido")
+            simple_entities = nlu_simple.get("entities") or {}
+            if simple_intent and simple_intent not in IGNORED_STRUCTURED_INTENTS:
+                structured_answer = self._handle_structured_intent(simple_intent, simple_entities)
+                if structured_answer:
+                    return {
+                        "answer": self._simplify_structured_text(structured_answer),
+                        "intent": f"{simple_intent}_simplificado",
+                        "source_type": "institutional",
+                        "ai_generated": False,
+                        "simplified": True,
+                        "recovery_applied": False,
+                    }
+
             prompt = (
-                f"O estudante pediu para simplificar: '{clean_input}'.\n"
-                "Reescreva de forma muito clara, curta, sem jargões e com um exemplo prático."
+                f"O estudante pediu uma explicação simplificada para: '{clean_input}'.\n"
+                "Responda de forma muito clara, direta, sem jargões, em frases curtas e com um exemplo prático."
             )
             answer = self.generative_service.generate_free_response(prompt, simplified=True)
             return {
@@ -138,6 +153,12 @@ class ChatbotService:
             "simplified": False,
             "recovery_applied": False,
         }
+
+    @staticmethod
+    def _simplify_structured_text(structured_answer: str) -> str:
+        lines = [line.strip() for line in structured_answer.splitlines() if line.strip()]
+        concise = lines[:6]
+        return "✨ **Versão Simplificada:**\n\n" + "\n".join(concise)
 
     @staticmethod
     def _build_nlu_context(user_input: str, last_messages: list[dict[str, Any]]) -> str:

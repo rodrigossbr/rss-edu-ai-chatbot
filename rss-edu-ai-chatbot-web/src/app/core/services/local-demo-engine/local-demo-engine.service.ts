@@ -38,13 +38,37 @@ export class LocalDemoEngineService {
     const text = payload.text.trim();
     const norm = this.normalize(text);
 
-    // 1. Direct simplification mode
+    // 1. Direct simplification mode (preserves real institutional & academic facts)
     if (payload.simplify) {
       const simplifiedInstitutional = this.resolveSimplifiedTopic(norm);
       if (simplifiedInstitutional) {
         return {
           answer: simplifiedInstitutional,
           intent: 'institucional_simplificado',
+          source_type: 'institutional',
+          ai_generated: false,
+          simplified: true,
+          recovery_applied: false,
+        };
+      }
+
+      const inst = this.resolveInstitutional(norm);
+      if (inst) {
+        return {
+          answer: this.shortenText(inst),
+          intent: 'institucional_simplificado',
+          source_type: 'institutional',
+          ai_generated: false,
+          simplified: true,
+          recovery_applied: false,
+        };
+      }
+
+      const acad = this.resolveAcademic(norm);
+      if (acad) {
+        return {
+          answer: this.shortenText(acad.answer),
+          intent: `${acad.intent}_simplificado`,
           source_type: 'institutional',
           ai_generated: false,
           simplified: true,
@@ -341,6 +365,14 @@ export class LocalDemoEngineService {
       );
     }
     return null;
+  }
+
+  private shortenText(raw: string): string {
+    const lines = raw
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+    return `✨ **Versão Simplificada:**\n\n${lines.slice(0, 5).join('\n')}`;
   }
 
   private normalize(value: string): string {

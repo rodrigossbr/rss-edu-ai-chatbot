@@ -45,10 +45,8 @@ export class VlibrasService {
       return;
     }
     await this.init();
-    const accessBtn = document.querySelector<HTMLElement>('[vw-access-button]');
-    const wrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
-    if (accessBtn && !wrapper?.classList.contains('active')) {
-      accessBtn.click();
+    if (!this.isWidgetOpen()) {
+      this.findAccessButton()?.click();
     }
   }
 
@@ -60,20 +58,33 @@ export class VlibrasService {
     await this.init();
     this.lastTranslatedText.set(plainText);
 
-    const accessBtn = document.querySelector<HTMLElement>('[vw-access-button]');
-    const wrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
-    const wasClosed = !wrapper?.classList.contains('active');
-
-    if (accessBtn && wasClosed) {
-      accessBtn.click();
+    const wasClosed = !this.isWidgetOpen();
+    if (wasClosed) {
+      this.findAccessButton()?.click();
     }
 
     if (element) {
       if (wasClosed) {
-        await this.delay(450);
+        await this.delay(650);
       }
       element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     }
+  }
+
+  private findAccessButton(): HTMLElement | null {
+    return (
+      document.querySelector<HTMLElement>('#vlibras-button') ??
+      document.querySelector<HTMLElement>('[vw-access-button]')
+    );
+  }
+
+  private isWidgetOpen(): boolean {
+    const v7Root = document.querySelector<HTMLElement>('#vlibras-app-root[data-active="true"]');
+    if (v7Root) {
+      return true;
+    }
+    const legacyWrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
+    return legacyWrapper?.classList.contains('active') ?? false;
   }
 
   private ensureScriptLoaded(): Promise<void> {

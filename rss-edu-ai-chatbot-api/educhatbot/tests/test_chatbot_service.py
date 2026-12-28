@@ -21,10 +21,18 @@ def test_chatbot_orchestration_all_paths():
     assert onboarding["intent"] == "explicar_funcionalidades"
     assert onboarding["ai_generated"] is False
 
-    # 2. Direct simplification (institutional vs generative)
+    # 2. Direct simplification (deep-dive, institutional sector, vs generative)
     inst_simp = bot.get_response("escala cartográfica", simplify=True)
     assert inst_simp["simplified"] is True
     assert inst_simp["ai_generated"] is False
+
+    lib_simp = bot.get_response(
+        "Quais são os horários e recursos de acessibilidade da biblioteca em São Leopoldo?",
+        simplify=True,
+    )
+    assert lib_simp["simplified"] is True
+    assert lib_simp["ai_generated"] is False
+    assert "Biblioteca Central" in lib_simp["answer"]
 
     gen_simp = bot.get_response("Como fazer resumo de livro?", simplify=True)
     assert gen_simp["simplified"] is True

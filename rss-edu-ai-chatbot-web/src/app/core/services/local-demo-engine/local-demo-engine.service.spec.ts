@@ -87,6 +87,16 @@ describe('LocalDemoEngineService', () => {
     const simpNai = engine.ask({ text: 'NAI acessibilidade', session_id: sid, simplify: true, last_messages: [] });
     expect(simpNai.answer).toContain('NAI');
 
+    const simpSec = engine.ask({ text: 'secretaria matrícula', session_id: sid, simplify: true, last_messages: [] });
+    expect(simpSec.simplified).toBe(true);
+    expect(simpSec.ai_generated).toBe(false);
+    expect(simpSec.answer).toContain('Secretaria Acadêmica');
+
+    const simpPhoto = engine.ask({ text: 'fotossíntese', session_id: sid, simplify: true, last_messages: [] });
+    expect(simpPhoto.simplified).toBe(true);
+    expect(simpPhoto.ai_generated).toBe(false);
+    expect(simpPhoto.answer).toContain('Fotossíntese');
+
     const simpTopic = engine.ask({ text: 'escala cartográfica', session_id: sid, simplify: true, last_messages: [] });
     expect(simpTopic.simplified).toBe(true);
     expect(simpTopic.ai_generated).toBe(false);
