@@ -19,7 +19,7 @@ class HealthView(APIView):
             "service": "rss-edu-ai-chatbot-backend",
             "version": "1.0.0",
             "gemini_enabled": bool(getattr(settings, "GEMINI_API_KEY", "")),
-            "gemini_model": getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash"),
+            "gemini_model": getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash-lite"),
             "knowledge_source": content_service.data_source_mode,
         }
         return Response(payload)

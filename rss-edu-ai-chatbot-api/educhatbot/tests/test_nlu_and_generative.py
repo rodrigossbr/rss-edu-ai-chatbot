@@ -73,10 +73,10 @@ def test_generative_service_llm_and_offline_fallback():
     assert "Resumo simplificado" in offline.generate_free_response("Dicas", simplified=True)
 
     fake_client = MagicMock()
-    fake_client.models.generate_content.return_value = SimpleNamespace(text="Resposta via Gemini 2.5")
+    fake_client.models.generate_content.return_value = SimpleNamespace(text="Resposta via Gemini 3.5")
     online = GenerativeService(api_key="fake-key", client=fake_client)
     assert online.is_llm_enabled is True
-    assert online.generate_free_response("Explique algoritmos") == "Resposta via Gemini 2.5"
+    assert online.generate_free_response("Explique algoritmos") == "Resposta via Gemini 3.5"
 
     fake_client.models.generate_content.side_effect = RuntimeError("timeout")
     assert "temporariamente indisponível" in online.generate_free_response("Explique algoritmos")

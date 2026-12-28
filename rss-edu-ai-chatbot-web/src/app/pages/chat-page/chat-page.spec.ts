@@ -89,6 +89,7 @@ describe('ChatPageComponent', () => {
         {
           provide: VlibrasService,
           useValue: {
+            loading: signal(false),
             init: vi.fn().mockResolvedValue(undefined),
             openWidget: openVlibrasSpy,
             translateElement: translateSpy,

@@ -19,6 +19,7 @@ interface WindowWithVLibras extends Window {
 @Injectable({ providedIn: 'root' })
 export class VlibrasService {
   public readonly initialized = signal<boolean>(false);
+  public readonly loading = signal<boolean>(false);
   public readonly lastTranslatedText = signal<string | null>(null);
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -64,17 +65,50 @@ export class VlibrasService {
     await this.init();
     this.lastTranslatedText.set(plainText);
 
-    const wasClosed = !this.isWidgetOpen();
-    if (wasClosed) {
+    const needsOpen = !this.isWidgetOpen();
+    if (needsOpen) {
       this.triggerOpen();
     }
 
-    if (element) {
-      if (wasClosed) {
-        await this.waitUntilReady(12000);
+    if (!this.isPlayerReady()) {
+      this.loading.set(true);
+      try {
+        await this.waitUntilReady(25000);
+      } finally {
+        this.loading.set(false);
       }
-      element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     }
+
+    this.dispatchTranslationClick(element, plainText);
+  }
+
+  private dispatchTranslationClick(element: HTMLElement | null, plainText: string): void {
+    if (element && this.hasDirectTextNode(element)) {
+      element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      return;
+    }
+
+    const cleanText = plainText
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*_`#>]/g, '')
+      .trim();
+    if (!cleanText) {
+      return;
+    }
+
+    const temp = document.createElement('span');
+    temp.textContent = cleanText;
+    temp.style.position = 'fixed';
+    temp.style.left = '-9999px';
+    document.body.appendChild(temp);
+    temp.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    temp.remove();
+  }
+
+  private hasDirectTextNode(element: HTMLElement): boolean {
+    return Array.from(element.childNodes).some(
+      (node) => node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim()),
+    );
   }
 
   private triggerOpen(): void {
@@ -110,9 +144,7 @@ export class VlibrasService {
   }
 
   private isPlayerReady(): boolean {
-    const v7Root = document.querySelector<HTMLElement>('#vlibras-app-root[data-active="true"]');
-    const status = v7Root?.dataset['status'];
-    if (status === 'idle' || status === 'playing') {
+    if (document.getElementById('@text-capture.style')) {
       return true;
     }
     const legacyWrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
@@ -124,6 +156,8 @@ export class VlibrasService {
     let elapsed = 0;
     while (elapsed < maxWaitMs) {
       if (this.isPlayerReady()) {
+        // Give VLibras one brief frame after injecting @text-capture.style to attach its body listener
+        await this.delay(150);
         return;
       }
       await this.delay(stepMs);

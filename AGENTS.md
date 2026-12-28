@@ -3,7 +3,7 @@
 ## Project Overview
 `rss-edu-ai-chatbot` is an **inclusive educational AI chatbot** (assistant **ED**) designed for visually and hearing-impaired university students.
 
-- **API (`rss-edu-ai-chatbot-api/`):** Python 3.13, Django 5.2, Django REST Framework, `drf-spectacular` (OpenAPI/Swagger), `google-genai` (Gemini 2.5 Flash Structured Outputs with deterministic fallback), embedded institutional knowledge base (`educhatbot/data/institutional_knowledge.json`) with optional external REST API override (`EDU_CONTENT_BASE_URL`), PostgreSQL / SQLite, Docker + Google Cloud Run.
+- **API (`rss-edu-ai-chatbot-api/`):** Python 3.13, Django 5.2, Django REST Framework, `drf-spectacular` (OpenAPI/Swagger), `google-genai` (Gemini 3.5 Flash Lite Structured Outputs with deterministic fallback), embedded institutional knowledge base (`educhatbot/data/institutional_knowledge.json`) with optional external REST API override (`EDU_CONTENT_BASE_URL`), PostgreSQL / SQLite, Docker + Google Cloud Run.
 - **Web (`rss-edu-ai-chatbot-web/`):** Angular 21 (Standalone, Signals, `OnPush`), `@rssbr/state-store` for persisted accessibility preferences, WCAG 2.1 / AAA High Contrast, Web Speech API (STT/TTS), VLibras, AI Transparency badges, adaptive feedback loop, and GitHub Pages interactive fallback (`LocalDemoEngineService`).
 
 ## Engineering Standards

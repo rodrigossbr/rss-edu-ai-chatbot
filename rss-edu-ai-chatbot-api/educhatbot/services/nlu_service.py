@@ -56,7 +56,7 @@ class NLUService:
         self.model_name = (
             model_name
             if model_name is not None
-            else getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash")
+            else getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash-lite")
         )
         self.content_service = content_service or EducationalContentService()
         self.feedback_service = feedback_service or FeedbackService()

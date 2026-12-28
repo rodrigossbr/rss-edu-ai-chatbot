@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 class GenerativeService:
-    """Generates inclusive educational responses via Google GenAI (Gemini 2.5 Flash) with safe fallback."""
+    """Generates inclusive educational responses via Google GenAI (Gemini 3.5 Flash Lite) with safe fallback."""
 
     def __init__(
         self,
@@ -24,7 +24,7 @@ class GenerativeService:
         self.model_name = (
             model_name
             if model_name is not None
-            else getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash")
+            else getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash-lite")
         )
         self._client = client if client is not None else (
             genai.Client(api_key=self.api_key) if self.api_key else None
@@ -96,7 +96,7 @@ class GenerativeService:
         )
         if simplified:
             return (
-                f"✨ **Resumo simplificado sobre _{query_preview}_:**\n"
+                f"✨ **Resumo simplificado sobre *{query_preview}*:**\n"
                 "1. Foque na ideia principal em frases curtas e diretas.\n"
                 "2. Para horários, contatos, NAI ou disciplinas, informe o setor ou tópico desejado.\n"
                 "3. Use **Ouvir** ou **Ver em Libras** para revisar com conforto.\n\n"

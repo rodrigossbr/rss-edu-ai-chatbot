@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
   OnInit,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -80,6 +82,7 @@ export class ChatPageComponent implements OnInit {
     },
   ];
 
+  private readonly injector = inject(Injector);
   private readonly feedRef = viewChild<ElementRef<HTMLElement>>('chatFeed');
   private messageCounter = 1;
 
@@ -90,6 +93,12 @@ export class ChatPageComponent implements OnInit {
         this.draftText.set(spoken);
         this.announce(`Transcrição por voz capturada: ${spoken}`);
       }
+    });
+
+    effect(() => {
+      this.messages();
+      this.isSending();
+      this.scrollToBottom();
     });
   }
 
@@ -277,11 +286,19 @@ export class ChatPageComponent implements OnInit {
   }
 
   private scrollToBottom(): void {
-    queueMicrotask(() => {
-      const el = this.feedRef()?.nativeElement;
-      if (el) {
-        el.scrollTop = el.scrollHeight;
-      }
-    });
+    afterNextRender(
+      () => {
+        const el = this.feedRef()?.nativeElement;
+        if (!el) {
+          return;
+        }
+        if (typeof el.scrollTo === 'function') {
+          el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+        } else {
+          el.scrollTop = el.scrollHeight;
+        }
+      },
+      { injector: this.injector },
+    );
   }
 }

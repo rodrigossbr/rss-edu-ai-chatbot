@@ -112,7 +112,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "RSS Edu AI Chatbot — API Inclusiva",
     "DESCRIPTION": (
         "API REST do Assistente Educacional Inclusivo com IA (ED) para estudantes com deficiência visual e auditiva. "
-        "Orquestra NLU (Gemini 2.5 Flash com Structured Outputs), base institucional verificada, "
+        "Orquestra NLU (Gemini 3.5 Flash Lite com Structured Outputs), base institucional verificada, "
         "modo de texto simplificado, recuperação por feedback negativo e transparência de origem da resposta."
     ),
     "VERSION": "1.0.0",
@@ -123,6 +123,6 @@ SPECTACULAR_SETTINGS = {
 }
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 EDU_CONTENT_BASE_URL = os.getenv("EDU_CONTENT_BASE_URL", "").strip()
 EDU_CONTENT_TIMEOUT_SECS = float(os.getenv("EDU_CONTENT_TIMEOUT_SECS", "6"))

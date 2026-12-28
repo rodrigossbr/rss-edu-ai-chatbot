@@ -28,7 +28,7 @@ describe('ChatbotApiService', () => {
       service: 'rss-edu-ai-chatbot',
       version: '1.0.0',
       gemini_enabled: true,
-      gemini_model: 'gemini-2.5-flash',
+      gemini_model: 'gemini-3.5-flash-lite',
       knowledge_source: 'embedded',
     });
     await Promise.resolve();

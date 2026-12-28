@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./rss-edu-ai-chatbot-web/public/img/logo-with-name.png" alt="RSS Edu AI Chatbot" width="240" />
   <h1>RSS Edu AI Chatbot</h1>
-  <p><strong>Inclusive Educational AI Assistant (ED) for Visually &amp; Hearing-Impaired Students — Angular 21, Django 5.2, Google Gemini 2.5 Flash, WCAG 2.1 AAA, Web Speech (STT/TTS) &amp; VLibras</strong></p>
+  <p><strong>Inclusive Educational AI Assistant (ED) for Visually &amp; Hearing-Impaired Students — Angular 21, Django 5.2, Google Gemini 3.5 Flash Lite, WCAG 2.1 AAA, Web Speech (STT/TTS) &amp; VLibras</strong></p>
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
@@ -9,7 +9,7 @@
   [![Swagger API](https://img.shields.io/badge/Swagger%20API-Cloud%20Run-85EA2D?style=flat-square&logo=swagger&logoColor=black)](https://rss-edu-ai-chatbot-api-488835362735.us-central1.run.app/api/docs/)
   [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![Django](https://img.shields.io/badge/Django-5.2%20%2B%20DRF-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
-  [![Gemini](https://img.shields.io/badge/Google%20GenAI-Gemini%202.5%20Flash-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+  [![Gemini](https://img.shields.io/badge/Google%20GenAI-Gemini%203.5%20Flash%20Lite-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
   [![Cloud Run](https://img.shields.io/badge/Google%20Cloud%20Run-Ready-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
   [![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1%20%2F%20AAA%20%2B%20VLibras-10B981?style=flat-square)](https://www.w3.org/WAI/standards-guidelines/wcag/)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
@@ -43,12 +43,12 @@ flowchart TD
   UI -.->|"Automatic fallback on GitHub Pages"| Demo["LocalDemoEngineService<br/>(Offline Interactive Mode)"]
   API --> Simpl{"1. Direct Simplify?"}
   Simpl -->|"Yes"| SimpOut["Simplified Institutional or Generative Answer"]
-  Simpl -->|"No"| NLU["2. NLU Service<br/>(Gemini 2.5 Flash Structured Output<br/>+ Deterministic PT-BR Fallback)"]
+  Simpl -->|"No"| NLU["2. NLU Service<br/>(Gemini 3.5 Flash Lite Structured Output<br/>+ Deterministic PT-BR Fallback)"]
   NLU --> FB{"3. Unconsumed Negative<br/>Feedback in Session?"}
   FB -->|"Yes"| Rec["Adaptive Recovery<br/>(Simpler Reformulation + Reject Previous Intent)"]
   FB -->|"No"| Inst{"4. Institutional or<br/>Academic Match?"}
   Inst -->|"Yes"| KB["Institutional Repository<br/>(Embedded Rich JSON Base<br/>or External University REST API)"]
-  Inst -->|"No"| Gen["5. Generative Service<br/>(Gemini 2.5 Flash + Explicit AI Transparency Flag)"]
+  Inst -->|"No"| Gen["5. Generative Service<br/>(Gemini 3.5 Flash Lite + Explicit AI Transparency Flag)"]
 ```
 
 ### Embedded Institutional Base + Optional University REST API
@@ -141,7 +141,7 @@ pytest --cov=educhatbot --cov-report=term-missing
 
 | Module | Responsibility | Key Features | Documentation |
 | :--- | :--- | :--- | :--- |
-| [`rss-edu-ai-chatbot-api`](./rss-edu-ai-chatbot-api) | REST API (Django 5.2 + DRF) | Hybrid NLU (Gemini 2.5 Flash Structured Outputs + PT-BR fallback), rich embedded institutional base + optional university REST API, adaptive feedback recovery, OpenAPI/Swagger UI | [API README](./rss-edu-ai-chatbot-api/README.md) |
+| [`rss-edu-ai-chatbot-api`](./rss-edu-ai-chatbot-api) | REST API (Django 5.2 + DRF) | Hybrid NLU (Gemini 3.5 Flash Lite Structured Outputs + PT-BR fallback), rich embedded institutional base + optional university REST API, adaptive feedback recovery, OpenAPI/Swagger UI | [API README](./rss-edu-ai-chatbot-api/README.md) |
 | [`rss-edu-ai-chatbot-web`](./rss-edu-ai-chatbot-web) | Inclusive Web SPA (Angular 21) | WCAG 2.1 / AAA High Contrast, Web Speech API (STT/TTS), keyboard focus announcements (`appFocusTts`), VLibras, Simplified Text, AI Transparency badges, `@rssbr/state-store`, GitHub Pages demo fallback | [Web README](./rss-edu-ai-chatbot-web/README.md) |
 | [`rss-edu-ai-chatbot-api/infra`](./rss-edu-ai-chatbot-api/infra) & [`docker-compose.yml`](./docker-compose.yml) | Cloud & Local Orchestration | Google Cloud Run YAML manifest, 1-click GCP WIF setup script, PostgreSQL + API Docker Compose | — |
 
@@ -154,7 +154,7 @@ rss-edu-ai-chatbot/
 │   │   ├── data/               # Embedded institutional knowledge base (JSON)
 │   │   ├── repositories/       # FeedbackRepository & InstitutionalRepository
 │   │   ├── serializers/        # Request/response validation & OpenAPI schemas
-│   │   ├── services/           # Chatbot, NLU (Gemini 2.5), Generative, Content, Feedback
+│   │   ├── services/           # Chatbot, NLU (Gemini 3.5), Generative, Content, Feedback
 │   │   └── tests/              # Comprehensive pytest suite
 │   ├── infra/                  # Cloud Run YAML manifest & 1-click GCP WIF setup script
 │   ├── Dockerfile              # Cloud Run production container (Gunicorn + Whitenoise)

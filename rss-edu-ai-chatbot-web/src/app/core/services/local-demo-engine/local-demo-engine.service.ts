@@ -182,7 +182,7 @@ export class LocalDemoEngineService {
         '1. **Comece pelo objetivo:** defina uma pergunta central que você quer responder hoje.\n' +
         '2. **Use múltiplos canais:** combine leitura curta, síntese de voz (TTS) e revisão visual ou em Libras.\n' +
         '3. **Valide na prática:** explique o conceito com suas próprias palavras em 3 frases curtas.\n\n' +
-        '*(No modo conectado ao backend Cloud Run + Gemini 2.5 Flash, esta resposta é gerada dinamicamente pelo modelo generativo.)*',
+        '*(No modo conectado ao backend Cloud Run + Gemini 3.5 Flash Lite, esta resposta é gerada dinamicamente pelo modelo generativo.)*',
       intent: 'generativo',
       source_type: 'generative',
       ai_generated: true,

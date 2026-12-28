@@ -187,7 +187,7 @@
 
       <button
         type="button"
-        class="a11y-chip vlibras-ignore"
+        class="a11y-chip vlibras-ignore vlibras-links"
         (click)="onOpenVlibras()"
         aria-label="Abrir painel do intérprete virtual VLibras"
       >
@@ -265,7 +265,7 @@
                 @if (tts.supported()) {
                   <button
                     type="button"
-                    class="msg-action"
+                    class="msg-action vlibras-ignore vlibras-links"
                     (click)="onToggleSpeakMessage(msg)"
                     [attr.aria-label]="
                       tts.speaking() && tts.activeMessageId() === msg.id
@@ -279,18 +279,19 @@
 
                 <button
                   type="button"
-                  class="msg-action vlibras-ignore"
+                  class="msg-action vlibras-ignore vlibras-links"
+                  [disabled]="vlibras.loading()"
                   (click)="onTranslateLibras(msgBody, msg)"
                   aria-label="Traduzir esta resposta em Libras usando VLibras"
                 >
-                  🤟 Ver em Libras
+                  {{ vlibras.loading() ? '⏳ Carregando Libras...' : '🤟 Ver em Libras' }}
                 </button>
 
                 @if (msg.id !== 'welcome-ed') {
                   @if (!msg.simplified) {
                     <button
                       type="button"
-                      class="msg-action"
+                      class="msg-action vlibras-ignore vlibras-links"
                       [disabled]="isSending()"
                       (click)="onSimplifyMessage(msg)"
                       aria-label="Gerar versão simplificada desta resposta"
@@ -302,7 +303,7 @@
                   <div class="msg__feedback">
                     <button
                       type="button"
-                      class="msg-action"
+                      class="msg-action vlibras-ignore vlibras-links"
                       [class.is-selected]="msg.feedbackGiven === 'up'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'up'"
                       (click)="onFeedback(msg, true)"
@@ -312,7 +313,7 @@
                     </button>
                     <button
                       type="button"
-                      class="msg-action"
+                      class="msg-action vlibras-ignore vlibras-links"
                       [class.is-selected-neg]="msg.feedbackGiven === 'down'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'down'"
                       (click)="onFeedback(msg, false)"
@@ -404,7 +405,7 @@
         <div class="modal-card__body">
           <p>
             O <strong>RSS Edu AI Chatbot (ED)</strong> é um assistente educacional inclusivo de
-            arquitetura híbrida (base institucional verificada + <strong>Gemini 2.5 Flash</strong>),
+            arquitetura híbrida (base institucional verificada + <strong>Gemini 3.5 Flash Lite</strong>),
             projetado para promover autonomia de estudantes com
             <strong>deficiência visual e auditiva</strong> no ambiente universitário.
           </p>
@@ -413,7 +414,7 @@
           <ul>
             <li><strong>Deficiência Visual:</strong> síntese de voz (Web Speech TTS), ditado por voz (STT), anúncio de foco por teclado (<code>Tab</code>), escala tipográfica (90%–135%) e tema <strong>Alto Contraste AAA</strong>.</li>
             <li><strong>Deficiência Auditiva:</strong> tradução sob demanda em <strong>Libras (VLibras)</strong>, vídeos educativos legendados e modo de <strong>Texto Simplificado</strong>.</li>
-            <li><strong>Transparência de IA:</strong> toda resposta gerada por IA generativa (Gemini 2.5 Flash) exibe aviso explícito visual, semântico (ARIA) e narrado em áudio.</li>
+            <li><strong>Transparência de IA:</strong> toda resposta gerada por IA generativa (Gemini 3.5 Flash Lite) exibe aviso explícito visual, semântico (ARIA) e narrado em áudio.</li>
             <li><strong>Recuperação Adaptativa:</strong> clicar em <em>👎 Não gostei</em> instrui o motor a reformular a explicação de modo mais simples na interação seguinte, sem armazenar dados pessoais (apenas <code>session_id</code> anônimo).</li>
           </ul>
         </div>
