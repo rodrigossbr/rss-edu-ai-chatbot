@@ -208,7 +208,7 @@ class NLUService:
         if "wcag" in norm or "acessibilidade web" in norm:
             return ""
         mapping = {
-            "biblioteca": ("biblioteca", "biblio", "livro", "acervo", "braille"),
+            "biblioteca": ("biblioteca", "biblio", "emprestimo", "acervo", "braille"),
             "secretaria": ("secretaria", "matricula", "historico", "atestado", "diploma"),
             "acessibilidade": ("acessibilidade", "nai", "inclusao", "libras", "interprete", "pcd"),
             "financeiro": ("financeiro", "boleto", "bolsa", "mensalidade", "prouni", "fies"),

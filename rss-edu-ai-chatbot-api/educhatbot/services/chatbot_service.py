@@ -49,25 +49,28 @@ class ChatbotService:
         clean_input = (user_input or "").strip()
         history = last_messages or []
 
-        # 1. Direct simplification mode (highest priority — preserves institutional facts)
+        # 1. Direct simplification mode (uses NLU first so institutional queries stay accurate)
         if simplify:
-            topic_data = self.content_service.get_aprofundamento(clean_input)
-            if topic_data and topic_data.get("resumo_simplificado"):
-                return {
-                    "answer": (
-                        f"✨ **Versão Simplificada — {topic_data['topico']}**\n\n"
-                        f"{topic_data['resumo_simplificado']}"
-                    ),
-                    "intent": "institucional_simplificado",
-                    "source_type": "institutional",
-                    "ai_generated": False,
-                    "simplified": True,
-                    "recovery_applied": False,
-                }
-
             nlu_simple = self.nlu_service.analyze_text(clean_input, raw_user_message=clean_input)
             simple_intent = nlu_simple.get("intent", "desconhecido")
             simple_entities = nlu_simple.get("entities") or {}
+
+            if simple_intent == "aprofundar_topico":
+                topic_query = (simple_entities.get("topico") or clean_input).strip()
+                topic_data = self.content_service.get_aprofundamento(topic_query)
+                if topic_data and topic_data.get("resumo_simplificado"):
+                    return {
+                        "answer": (
+                            f"✨ **Versão Simplificada — {topic_data['topico']}**\n\n"
+                            f"{topic_data['resumo_simplificado']}"
+                        ),
+                        "intent": "institucional_simplificado",
+                        "source_type": "institutional",
+                        "ai_generated": False,
+                        "simplified": True,
+                        "recovery_applied": False,
+                    }
+
             if simple_intent and simple_intent not in IGNORED_STRUCTURED_INTENTS:
                 structured_answer = self._handle_structured_intent(simple_intent, simple_entities)
                 if structured_answer:
