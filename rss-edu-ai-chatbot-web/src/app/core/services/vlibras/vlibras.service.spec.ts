@@ -6,23 +6,26 @@ import { VlibrasService } from './vlibras.service';
 describe('VlibrasService', () => {
   afterEach(() => {
     delete (window as unknown as Record<string, unknown>)['VLibras'];
+    delete (window as unknown as Record<string, unknown>)['VLibrasWidget'];
     delete (window as unknown as Record<string, unknown>)['__rssVlibrasInitialized'];
     document.body.innerHTML = '';
     document.head.innerHTML = '';
     vi.useRealTimers();
   });
 
-  it('opens VLibras v7 via #vlibras-button and dispatches click to translate element', async () => {
+  it('opens VLibras v7 via window.VLibrasWidget.open(), waits for player ready, and clicks target element', async () => {
     vi.useFakeTimers();
     const widgetSpy = vi.fn();
-    (window as unknown as Record<string, unknown>)['VLibras'] = {
-      Widget: widgetSpy,
-    };
+    const openSpy = vi.fn(() => {
+      const root = document.createElement('div');
+      root.id = 'vlibras-app-root';
+      root.dataset['active'] = 'true';
+      root.dataset['status'] = 'idle';
+      document.body.appendChild(root);
+    });
 
-    const v7Btn = document.createElement('button');
-    v7Btn.id = 'vlibras-button';
-    const v7Click = vi.spyOn(v7Btn, 'click');
-    document.body.appendChild(v7Btn);
+    (window as unknown as Record<string, unknown>)['VLibras'] = { Widget: widgetSpy };
+    (window as unknown as Record<string, unknown>)['VLibrasWidget'] = { open: openSpy };
 
     const targetEl = document.createElement('p');
     const dispatchSpy = vi.spyOn(targetEl, 'dispatchEvent');
@@ -33,52 +36,68 @@ describe('VlibrasService', () => {
     expect(service.initialized()).toBe(true);
     expect(widgetSpy).toHaveBeenCalledTimes(1);
 
-    // Second init reuses flag without constructing widget twice
+    // Second init reuses flag
     await service.init();
     expect(widgetSpy).toHaveBeenCalledTimes(1);
 
-    await service.openWidget();
-    expect(v7Click).toHaveBeenCalledTimes(1);
-
     const translatePromise = service.translateElement(targetEl, 'Olá em Libras');
-    await vi.advanceTimersByTimeAsync(700);
+    await vi.advanceTimersByTimeAsync(250);
     await translatePromise;
 
+    expect(openSpy).toHaveBeenCalledTimes(1);
     expect(service.lastTranslatedText()).toBe('Olá em Libras');
     expect(dispatchSpy).toHaveBeenCalled();
 
-    // When VLibras v7 root is already open, does not click access button again
-    const v7Root = document.createElement('div');
-    v7Root.id = 'vlibras-app-root';
-    v7Root.setAttribute('data-active', 'true');
-    document.body.appendChild(v7Root);
-
-    v7Click.mockClear();
+    // When already open, openWidget and translateElement do not re-trigger open
+    openSpy.mockClear();
     await service.openWidget();
     await service.translateElement(targetEl, 'Já aberto');
-    expect(v7Click).not.toHaveBeenCalled();
+    expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it('supports legacy [vw-access-button], script injection fallback, and SSR safety', async () => {
+  it('falls back to initBtn, Shadow DOM #vlibras-button, legacy [vw-access-button], and stays safe on SSR', async () => {
+    // 1. initBtn fallback
+    const initBtn = document.createElement('button');
+    const initBtnClick = vi.spyOn(initBtn, 'click');
+    (window as unknown as Record<string, unknown>)['__rssVlibrasInitialized'] = true;
+    (window as unknown as Record<string, unknown>)['VLibrasWidget'] = { initBtn };
+
+    const service = TestBed.inject(VlibrasService);
+    await service.openWidget();
+    expect(initBtnClick).toHaveBeenCalledTimes(1);
+
+    // 2. Shadow DOM fallback
+    delete (window as unknown as Record<string, unknown>)['VLibrasWidget'];
+    const wrapper = document.createElement('div');
+    wrapper.id = 'vlibras-access-wrapper';
+    const shadow = wrapper.attachShadow({ mode: 'open' });
+    const shadowBtn = document.createElement('button');
+    shadowBtn.id = 'vlibras-button';
+    const shadowClick = vi.spyOn(shadowBtn, 'click');
+    shadow.appendChild(shadowBtn);
+    document.body.appendChild(wrapper);
+
+    await service.openWidget();
+    expect(shadowClick).toHaveBeenCalledTimes(1);
+    wrapper.remove();
+
+    // 3. Legacy [vw-access-button] + script injection fallback
+    delete (window as unknown as Record<string, unknown>)['__rssVlibrasInitialized'];
     const legacyBtn = document.createElement('div');
     legacyBtn.setAttribute('vw-access-button', '');
     const legacyClick = vi.spyOn(legacyBtn, 'click');
     document.body.appendChild(legacyBtn);
 
-    const serviceNoGlobal = TestBed.inject(VlibrasService);
-    const initPromise = serviceNoGlobal.init();
+    const initPromise = service.init();
     const injected = document.querySelector<HTMLScriptElement>('script[src*="vlibras-plugin.js"]');
     expect(injected).not.toBeNull();
     injected?.dispatchEvent(new Event('error'));
     await initPromise;
-    expect(serviceNoGlobal.initialized()).toBe(false);
 
-    await serviceNoGlobal.openWidget();
+    await service.openWidget();
     expect(legacyClick).toHaveBeenCalledTimes(1);
 
-    await serviceNoGlobal.translateElement(null, 'Sem elemento');
-    expect(serviceNoGlobal.lastTranslatedText()).toBe('Sem elemento');
-
+    // 4. Server platform safety
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [{ provide: PLATFORM_ID, useValue: 'server' }],

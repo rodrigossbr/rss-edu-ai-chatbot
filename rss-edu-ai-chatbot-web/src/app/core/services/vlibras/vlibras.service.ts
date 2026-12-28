@@ -5,8 +5,14 @@ interface VLibrasNamespace {
   Widget: new (config: string | Record<string, unknown>) => unknown;
 }
 
+interface VLibrasWidgetRuntime {
+  open?: () => void;
+  initBtn?: HTMLElement | null;
+}
+
 interface WindowWithVLibras extends Window {
   VLibras?: VLibrasNamespace;
+  VLibrasWidget?: VLibrasWidgetRuntime;
   __rssVlibrasInitialized?: boolean;
 }
 
@@ -46,7 +52,7 @@ export class VlibrasService {
     }
     await this.init();
     if (!this.isWidgetOpen()) {
-      this.findAccessButton()?.click();
+      this.triggerOpen();
     }
   }
 
@@ -60,22 +66,38 @@ export class VlibrasService {
 
     const wasClosed = !this.isWidgetOpen();
     if (wasClosed) {
-      this.findAccessButton()?.click();
+      this.triggerOpen();
     }
 
     if (element) {
       if (wasClosed) {
-        await this.delay(650);
+        await this.waitUntilReady(12000);
       }
       element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     }
   }
 
-  private findAccessButton(): HTMLElement | null {
-    return (
-      document.querySelector<HTMLElement>('#vlibras-button') ??
-      document.querySelector<HTMLElement>('[vw-access-button]')
-    );
+  private triggerOpen(): void {
+    const win = window as WindowWithVLibras;
+    if (typeof win.VLibrasWidget?.open === 'function') {
+      win.VLibrasWidget.open();
+      return;
+    }
+
+    if (win.VLibrasWidget?.initBtn) {
+      win.VLibrasWidget.initBtn.click();
+      return;
+    }
+
+    const shadowBtn = document
+      .getElementById('vlibras-access-wrapper')
+      ?.shadowRoot?.querySelector<HTMLElement>('#vlibras-button');
+    if (shadowBtn) {
+      shadowBtn.click();
+      return;
+    }
+
+    document.querySelector<HTMLElement>('[vw-access-button]')?.click();
   }
 
   private isWidgetOpen(): boolean {
@@ -85,6 +107,28 @@ export class VlibrasService {
     }
     const legacyWrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
     return legacyWrapper?.classList.contains('active') ?? false;
+  }
+
+  private isPlayerReady(): boolean {
+    const v7Root = document.querySelector<HTMLElement>('#vlibras-app-root[data-active="true"]');
+    const status = v7Root?.dataset['status'];
+    if (status === 'idle' || status === 'playing') {
+      return true;
+    }
+    const legacyWrapper = document.querySelector<HTMLElement>('[vw-plugin-wrapper]');
+    return legacyWrapper?.classList.contains('active') ?? false;
+  }
+
+  private async waitUntilReady(maxWaitMs: number): Promise<void> {
+    const stepMs = 200;
+    let elapsed = 0;
+    while (elapsed < maxWaitMs) {
+      if (this.isPlayerReady()) {
+        return;
+      }
+      await this.delay(stepMs);
+      elapsed += stepMs;
+    }
   }
 
   private ensureScriptLoaded(): Promise<void> {
