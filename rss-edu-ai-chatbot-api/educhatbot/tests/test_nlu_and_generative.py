@@ -32,6 +32,8 @@ def test_nlu_heuristic_and_gemini_structured_output_paths():
     assert contacts["entities"]["info"] == "contatos"
 
     assert nlu.analyze_text("Explique escala cartográfica")["intent"] == "aprofundar_topico"
+    assert nlu.analyze_text("Quais os 4 princípios de acessibilidade web WCAG?")["intent"] == "aprofundar_topico"
+    assert nlu.analyze_text("Quero vídeos sobre culinária")["intent"] == "buscar_video_educacional"
     assert nlu.analyze_text("Quais conteúdos de geografia existem?")["intent"] == "buscar_conteudo_disciplina"
     assert nlu.analyze_text("fotossíntese")["intent"] == "aprofundar_topico"
     assert nlu.analyze_text("Como organizar minha rotina de estudos?")["intent"] == "modo_generativo"
@@ -40,7 +42,7 @@ def test_nlu_heuristic_and_gemini_structured_output_paths():
     fb_service.submit_feedback(
         session_id=10,
         user_message="Quais os horários da biblioteca em São Leopoldo?",
-        bot_answer="...",
+        chatbot_response="...",
         helpful=False,
         detected_intent="consultar_informacao_institucional",
     )
