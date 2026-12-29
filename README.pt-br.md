@@ -168,8 +168,15 @@ rss-edu-ai-chatbot/
 └── .github/workflows/          # CI, deploy GitHub Pages e deploy Cloud Run
 ```
 
----
-
 <div align="center">
-  <sub>Desenvolvido com foco em inclusão digital por <a href="https://github.com/rodrigossbr">Rodrigo S. Santos</a> • Licença MIT</sub>
+  <hr>
+  <p>Desenvolvido com 💻 e ☕ por <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Local-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Local">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Licença: MIT">
+  </a>
+  <p>© 2026 Todos os direitos reservados.</p>
 </div>
