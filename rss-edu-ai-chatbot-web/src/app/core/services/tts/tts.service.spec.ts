@@ -101,7 +101,9 @@ describe('TtsService', () => {
 
     service.speak('Olá estudante!', 1.0, 'msg-2');
     expect(spoken[0].lang).toBe('pt-BR');
-    spoken[0].onerror?.();
+    service.speak('Hello student!', 1.0, 'msg-3', 'en-US');
+    expect(spoken[1].lang).toBe('en-US');
+    spoken[1].onerror?.();
     expect(service.speaking()).toBe(false);
     expect(service.activeMessageId()).toBeNull();
 

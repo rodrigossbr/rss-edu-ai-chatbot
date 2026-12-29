@@ -63,5 +63,5 @@ export interface HealthResponsePayload {
 export interface SuggestedPrompt {
   readonly label: string;
   readonly prompt: string;
-  readonly category: 'Institucional' | 'Acessibilidade' | 'Conteúdo' | 'IA Generativa';
+  readonly category: string;
 }

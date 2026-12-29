@@ -150,6 +150,25 @@
   }
 }
 
+.lang-btn {
+  border-radius: 999px;
+  padding: 5px 11px;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--app-text-muted);
+
+  .lang-active {
+    color: var(--app-primary);
+    font-weight: 800;
+  }
+
+  .lang-sep {
+    opacity: 0.4;
+  }
+}
+
 .a11y-bar {
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);

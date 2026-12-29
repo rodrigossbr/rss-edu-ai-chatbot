@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideStateStoreConfig } from '@rssbr/state-store';
 import { describe, expect, it, vi } from 'vitest';
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TtsService } from '../../../core/services/tts/tts.service';
 import { AccessibilityPreferencesStore } from '../../../core/stores/accessibility-preferences/accessibility-preferences.store';
 import { FocusTtsDirective } from './focus-tts.directive';
@@ -34,6 +35,8 @@ describe('FocusTtsDirective', () => {
 
     const fixture = TestBed.createComponent(HostComponent);
     const prefs = TestBed.inject(AccessibilityPreferencesStore);
+    const i18n = TestBed.inject(I18nService);
+    i18n.setLang('pt');
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
@@ -54,13 +57,18 @@ describe('FocusTtsDirective', () => {
     prefs.toggleVoiceAnnouncements();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
     btnPressed.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    expect(speakSpy).toHaveBeenCalledWith('Alto Contraste, botão, ativado', prefs.ttsRate());
+    expect(speakSpy).toHaveBeenCalledWith('Alto Contraste, botão, ativado', prefs.ttsRate(), null, 'pt-BR');
 
     btnOff.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    expect(speakSpy).toHaveBeenCalledWith('Texto Simplificado, botão, desativado', prefs.ttsRate());
+    expect(speakSpy).toHaveBeenCalledWith('Texto Simplificado, botão, desativado', prefs.ttsRate(), null, 'pt-BR');
 
     linkDocs.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    expect(speakSpy).toHaveBeenCalledWith('Documentação, link', prefs.ttsRate());
+    expect(speakSpy).toHaveBeenCalledWith('Documentação, link', prefs.ttsRate(), null, 'pt-BR');
+
+    // English mode announces English role & state with en-US speech lang
+    i18n.setLang('en');
+    btnPressed.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(speakSpy).toHaveBeenCalledWith('Alto Contraste, button, enabled', prefs.ttsRate(), null, 'en-US');
 
     // Empty element is ignored
     speakSpy.mockClear();

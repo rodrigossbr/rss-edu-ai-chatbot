@@ -12,7 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ChatMessage, SuggestedPrompt } from '../../core/models/chat.models';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { ChatMessage } from '../../core/models/chat.models';
 import { ChatbotApiService } from '../../core/services/chatbot-api/chatbot-api.service';
 import { SpeechRecognitionService } from '../../core/services/speech-recognition/speech-recognition.service';
 import { TtsService } from '../../core/services/tts/tts.service';
@@ -32,6 +33,8 @@ import { SafeMarkdownPipe } from '../../shared/pipes/safe-markdown/safe-markdown
   },
 })
 export class ChatPageComponent implements OnInit {
+  protected readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
   protected readonly prefs = inject(AccessibilityPreferencesStore);
   protected readonly api = inject(ChatbotApiService);
   protected readonly tts = inject(TtsService);
@@ -46,41 +49,9 @@ export class ChatPageComponent implements OnInit {
 
   protected readonly fontScalePercent = computed(() => Math.round(this.prefs.fontScale() * 100));
   protected readonly canSend = computed(() => this.draftText().trim().length > 0 && !this.isSending());
+  protected readonly suggestedPrompts = computed(() => this.t().suggestedPrompts);
 
   protected readonly ttsRates: readonly number[] = [0.85, 1.0, 1.15, 1.4];
-
-  protected readonly suggestedPrompts: readonly SuggestedPrompt[] = [
-    {
-      label: 'Horários da Biblioteca (SL)',
-      prompt: 'Quais são os horários e recursos de acessibilidade da biblioteca em São Leopoldo?',
-      category: 'Institucional',
-    },
-    {
-      label: 'Apoio do NAI (Libras / Braille)',
-      prompt: 'Como solicitar intérprete de Libras ou material acessível no NAI em Porto Alegre?',
-      category: 'Acessibilidade',
-    },
-    {
-      label: 'Aprofundar: Escala Cartográfica',
-      prompt: 'Explique escala cartográfica em Geografia com passo a passo',
-      category: 'Conteúdo',
-    },
-    {
-      label: 'Acessibilidade Web (WCAG)',
-      prompt: 'Quais são os 4 princípios da WCAG 2.1 em Ciência da Computação?',
-      category: 'Conteúdo',
-    },
-    {
-      label: 'Vídeos com Legendas',
-      prompt: 'Me recomende vídeos educacionais legendados sobre cartografia e acessibilidade',
-      category: 'Acessibilidade',
-    },
-    {
-      label: 'Dica com IA Generativa',
-      prompt: 'Como organizar uma rotina inclusiva de estudos para provas universitárias?',
-      category: 'IA Generativa',
-    },
-  ];
 
   private readonly injector = inject(Injector);
   private readonly feedRef = viewChild<ElementRef<HTMLElement>>('chatFeed');
@@ -88,10 +59,17 @@ export class ChatPageComponent implements OnInit {
 
   public constructor() {
     effect(() => {
+      const welcomeText = this.t().welcomeText;
+      this.messages.update((items) =>
+        items.map((item) => (item.id === 'welcome-ed' ? { ...item, text: welcomeText } : item)),
+      );
+    });
+
+    effect(() => {
       const spoken = this.stt.finalTranscript();
       if (spoken) {
         this.draftText.set(spoken);
-        this.announce(`Transcrição por voz capturada: ${spoken}`);
+        this.announce(`${this.t().announceTranscriptPrefix}${spoken}`);
       }
     });
 
@@ -145,11 +123,8 @@ export class ChatPageComponent implements OnInit {
       message.intent ?? null,
     );
 
-    this.announce(
-      helpful
-        ? 'Feedback positivo registrado. Obrigado!'
-        : 'Feedback negativo registrado. Na próxima pergunta, o ED ajustará a explicação para um formato mais simples.',
-    );
+    const dict = this.t();
+    this.announce(helpful ? dict.announceFeedbackUp : dict.announceFeedbackDown);
   }
 
   protected onToggleSpeakMessage(message: ChatMessage): void {
@@ -158,35 +133,33 @@ export class ChatPageComponent implements OnInit {
       return;
     }
 
-    const prefix = message.aiGenerated
-      ? 'Aviso de transparência: texto gerado por inteligência artificial generativa. '
-      : '';
-    this.tts.speak(`${prefix}${message.text}`, this.prefs.ttsRate(), message.id);
+    const prefix = message.aiGenerated ? this.t().aiTtsPrefix : '';
+    this.tts.speak(`${prefix}${message.text}`, this.prefs.ttsRate(), message.id, this.i18n.speechLang());
   }
 
   protected onOpenVlibras(): void {
     void this.vlibras.openWidget();
-    this.announce('Abrindo painel do intérprete virtual VLibras. Clique em qualquer texto para traduzir.');
+    this.announce(this.t().announceOpenVlibras);
   }
 
   protected onTranslateLibras(element: HTMLElement | null, message: ChatMessage): void {
     void this.vlibras.translateElement(element, message.text);
-    this.announce('Enviando mensagem para o intérprete virtual VLibras.');
+    this.announce(this.t().announceTranslateVlibras);
   }
 
   protected onToggleVoiceInput(): void {
     this.tts.stop();
-    this.stt.toggle();
-    this.announce(
-      this.stt.listening() ? 'Ditado por voz encerrado.' : 'Ditado por voz iniciado. Pode falar.',
-    );
+    const wasListening = this.stt.listening();
+    this.stt.toggle(this.i18n.speechLang());
+    const dict = this.t();
+    this.announce(wasListening ? dict.announceVoiceStopped : dict.announceVoiceStarted);
   }
 
   protected onNewConversation(): void {
     this.tts.stop();
     this.api.resetSession();
     this.messages.set([this.createWelcomeMessage()]);
-    this.announce('Nova conversa iniciada com o assistente ED.');
+    this.announce(this.t().announceNewChat);
   }
 
   protected openAboutModal(): void {
@@ -240,11 +213,8 @@ export class ChatPageComponent implements OnInit {
       };
 
       this.messages.update((items) => [...items, botMsg]);
-      this.announce(
-        response.ai_generated
-          ? 'Nova resposta do ED gerada por IA generativa.'
-          : 'Nova resposta do ED disponível.',
-      );
+      const dict = this.t();
+      this.announce(response.ai_generated ? dict.announceAiResponse : dict.announceBotResponse);
 
       if (this.prefs.autoReadResponses()) {
         this.onToggleSpeakMessage(botMsg);
@@ -259,10 +229,7 @@ export class ChatPageComponent implements OnInit {
     return {
       id: 'welcome-ed',
       role: 'bot',
-      text:
-        'Olá! Eu sou o **ED**, assistente educacional **inclusivo** desenvolvido para apoiar estudantes com **deficiência visual e auditiva**.\n\n' +
-        'Você pode digitar ou usar o **microfone**, ouvir qualquer resposta com **leitura por voz (TTS)**, traduzir para **Libras (VLibras)**, ativar **Alto Contraste (WCAG AAA)** ou pedir **Texto Simplificado**.\n\n' +
-        'Experimente uma das sugestões abaixo ou faça sua pergunta!',
+      text: this.t().welcomeText,
       intent: 'saudacao',
       sourceType: 'system',
       aiGenerated: false,

@@ -3,6 +3,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideStateStoreConfig } from '@rssbr/state-store';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { I18nService } from '../../core/i18n/i18n.service';
 import { ChatbotApiService } from '../../core/services/chatbot-api/chatbot-api.service';
 import { SpeechRecognitionService } from '../../core/services/speech-recognition/speech-recognition.service';
 import { TtsService } from '../../core/services/tts/tts.service';
@@ -97,6 +98,7 @@ describe('ChatPageComponent', () => {
         },
       ],
     });
+    TestBed.inject(I18nService).setLang('pt');
   });
 
   it('renders welcome message, handles prompt submission, AI transparency TTS, VLibras, simplify, feedback, and modal', async () => {
@@ -136,6 +138,7 @@ describe('ChatPageComponent', () => {
       expect.stringContaining('Aviso de transparência: texto gerado por inteligência artificial'),
       prefs.ttsRate(),
       expect.any(String),
+      'pt-BR',
     );
 
     const lastBotId = String(speakSpy.mock.calls[0]?.[2] ?? '');
@@ -174,7 +177,19 @@ describe('ChatPageComponent', () => {
 
     // Voice toggle
     queryEl(host, '.composer__voice').click();
-    expect(toggleSttSpy).toHaveBeenCalled();
+    expect(toggleSttSpy).toHaveBeenCalledWith('pt-BR');
+
+    // Language toggle updates UI, suggestions, and welcome message
+    queryEl(host, '.lang-btn').click();
+    TestBed.tick();
+    fixture.detectChanges();
+    expect(host.textContent).toContain('High Contrast');
+    expect(host.textContent).toContain('Interactive Demo');
+    expect(host.textContent).toContain('Send');
+    queryEl(host, '.lang-btn').click();
+    TestBed.tick();
+    fixture.detectChanges();
+    expect(host.textContent).toContain('Alto Contraste');
 
     // Rate change
     const rateSelect = queryEl(host, 'select[aria-label="Velocidade da síntese de voz"]');

@@ -9,6 +9,7 @@ import {
   FeedbackRequestPayload,
   HealthResponsePayload,
 } from '../../models/chat.models';
+import { I18nService } from '../../i18n/i18n.service';
 import { LocalDemoEngineService } from '../local-demo-engine/local-demo-engine.service';
 
 @Injectable({ providedIn: 'root' })
@@ -19,6 +20,7 @@ export class ChatbotApiService {
 
   private readonly http = inject(HttpClient);
   private readonly localDemo = inject(LocalDemoEngineService);
+  private readonly i18n = inject(I18nService);
   private readonly apiBaseUrl = this.sanitizeBaseUrl(environment.apiBaseUrl);
   private initPromise: Promise<void> | null = null;
 
@@ -64,7 +66,7 @@ export class ChatbotApiService {
       }
     }
 
-    return this.localDemo.ask(payload);
+    return this.localDemo.ask(payload, this.i18n.lang());
   }
 
   public async sendFeedback(

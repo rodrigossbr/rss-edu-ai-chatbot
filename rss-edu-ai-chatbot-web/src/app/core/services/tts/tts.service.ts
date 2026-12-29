@@ -18,7 +18,12 @@ export class TtsService {
     this.supported.set(this.synth !== null);
   }
 
-  public speak(text: string, rate = 1.15, messageId: string | null = null): void {
+  public speak(
+    text: string,
+    rate = 1.15,
+    messageId: string | null = null,
+    lang: 'pt-BR' | 'en-US' = 'pt-BR',
+  ): void {
     if (!this.synth) {
       return;
     }
@@ -31,7 +36,7 @@ export class TtsService {
 
     const chunks = this.splitIntoChunks(cleaned);
     this.activeMessageId.set(messageId);
-    this.speakChunk(chunks, 0, rate);
+    this.speakChunk(chunks, 0, rate, lang);
   }
 
   public stop(): void {
@@ -42,7 +47,12 @@ export class TtsService {
     this.activeMessageId.set(null);
   }
 
-  private speakChunk(chunks: readonly string[], index: number, rate: number): void {
+  private speakChunk(
+    chunks: readonly string[],
+    index: number,
+    rate: number,
+    lang: 'pt-BR' | 'en-US',
+  ): void {
     if (!this.synth || index >= chunks.length) {
       this.speaking.set(false);
       this.activeMessageId.set(null);
@@ -50,12 +60,12 @@ export class TtsService {
     }
 
     const utterance = new SpeechSynthesisUtterance(chunks[index]);
-    const voice = this.resolvePtBrVoice();
+    const voice = this.resolveVoice(lang);
     if (voice) {
       utterance.voice = voice;
       utterance.lang = voice.lang;
     } else {
-      utterance.lang = 'pt-BR';
+      utterance.lang = lang;
     }
     utterance.rate = rate;
 
@@ -63,7 +73,7 @@ export class TtsService {
       this.speaking.set(true);
     };
     utterance.onend = () => {
-      this.speakChunk(chunks, index + 1, rate);
+      this.speakChunk(chunks, index + 1, rate, lang);
     };
     utterance.onerror = () => {
       this.speaking.set(false);
@@ -73,15 +83,17 @@ export class TtsService {
     this.synth.speak(utterance);
   }
 
-  private resolvePtBrVoice(): SpeechSynthesisVoice | undefined {
+  private resolveVoice(lang: 'pt-BR' | 'en-US'): SpeechSynthesisVoice | undefined {
     if (!this.synth || typeof this.synth.getVoices !== 'function') {
       return undefined;
     }
     const voices = this.synth.getVoices();
+    const targetLower = lang.toLowerCase();
+    const prefix = targetLower.slice(0, 2);
     return (
-      voices.find((v) => v.name.includes('Google') && v.lang.toLowerCase().includes('pt-br')) ??
-      voices.find((v) => v.lang.toLowerCase() === 'pt-br') ??
-      voices.find((v) => v.lang.toLowerCase().startsWith('pt')) ??
+      voices.find((v) => v.name.includes('Google') && v.lang.toLowerCase().includes(targetLower)) ??
+      voices.find((v) => v.lang.toLowerCase() === targetLower) ??
+      voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ??
       voices[0]
     );
   }

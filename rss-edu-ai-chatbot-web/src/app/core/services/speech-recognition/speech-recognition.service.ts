@@ -125,11 +125,11 @@ export class SpeechRecognitionService {
     }
   }
 
-  public toggle(): void {
+  public toggle(lang = 'pt-BR'): void {
     if (this.listening()) {
       this.stop();
     } else {
-      this.start();
+      this.start(lang);
     }
   }
 }

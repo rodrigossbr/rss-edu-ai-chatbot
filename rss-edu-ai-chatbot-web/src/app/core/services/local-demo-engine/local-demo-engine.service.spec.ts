@@ -127,4 +127,89 @@ describe('LocalDemoEngineService', () => {
     // Null session id bypasses negative feedback lookup
     expect(engine.ask({ text: 'Olá', session_id: null, simplify: false, last_messages: [] }).intent).toBe('saudacao');
   });
+
+  it('supports English demo responses across greeting, institutional, academic, simplified, and recovery flows', () => {
+    const engine = TestBed.inject(LocalDemoEngineService);
+    const sid = engine.nextSessionId();
+
+    expect(
+      engine.ask({ text: 'Hello', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('inclusive educational assistant');
+    expect(
+      engine.ask({ text: 'What can you do?', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('Verified institutional data');
+    expect(
+      engine.ask(
+        { text: 'Library hours in São Leopoldo', session_id: sid, simplify: false, last_messages: [] },
+        'en',
+      ).answer,
+    ).toContain('Central Library');
+    expect(
+      engine.ask(
+        { text: 'Library FAQ in Porto Alegre', session_id: sid, simplify: false, last_messages: [] },
+        'en',
+      ).answer,
+    ).toContain('DAISY audio');
+    expect(
+      engine.ask({ text: 'NAI support in Porto Alegre', session_id: sid, simplify: false, last_messages: [] }, 'en')
+        .answer,
+    ).toContain('Accessibility & Inclusion Center');
+    expect(
+      engine.ask({ text: 'Academic registrar enrollment', session_id: sid, simplify: false, last_messages: [] }, 'en')
+        .answer,
+    ).toContain('Academic Registrar');
+    expect(
+      engine.ask({ text: 'Campus sectors in São Leopoldo', session_id: sid, simplify: false, last_messages: [] }, 'en')
+        .answer,
+    ).toContain('Institutional sectors');
+    expect(
+      engine.ask({ text: 'Explain map scale', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('Cartographic Map Scale');
+    expect(
+      engine.ask({ text: 'WCAG principles', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('Perceivable');
+    expect(
+      engine.ask({ text: 'How does photosynthesis work?', session_id: sid, simplify: false, last_messages: [] }, 'en')
+        .answer,
+    ).toContain('Calvin Cycle');
+    expect(
+      engine.ask({ text: 'Geography subjects', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('Geography Topics');
+    expect(
+      engine.ask({ text: 'Captioned videos', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('closed captions');
+    expect(
+      engine.ask({ text: 'Study routine tips', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain('Start with the goal');
+
+    expect(
+      engine.ask({ text: 'library', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version — Library');
+    expect(
+      engine.ask({ text: 'NAI accessibility', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version — NAI');
+    expect(
+      engine.ask({ text: 'map scale', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version — Map Scale');
+    expect(
+      engine.ask({ text: 'wcag', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version — Web Accessibility');
+    expect(
+      engine.ask({ text: 'registrar', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version:');
+    expect(
+      engine.ask({ text: 'quantum physics', session_id: sid, simplify: true, last_messages: [] }, 'en').answer,
+    ).toContain('Simplified Version:');
+
+    engine.recordFeedback({
+      session_id: sid,
+      user_question: 'scale',
+      bot_answer: 'answer',
+      helpful: false,
+      detected_intent: 'aprofundar_topico',
+    });
+    expect(
+      engine.ask({ text: 'Still unclear', session_id: sid, simplify: false, last_messages: [] }, 'en').answer,
+    ).toContain("Let's try a simpler approach");
+  });
 });

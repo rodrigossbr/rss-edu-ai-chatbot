@@ -1,5 +1,5 @@
 <div class="edu-shell" appFocusTts>
-  <a class="skip-link" href="#chat-main">Pular para o chat acessível</a>
+  <a class="skip-link" href="#chat-main">{{ t().skipToChat }}</a>
   <div class="sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</div>
 
   <header class="edu-header">
@@ -14,29 +14,26 @@
         />
         <div class="edu-brand__meta">
           <span class="edu-brand__title">RSS Edu AI Chatbot</span>
-          <span class="edu-brand__tag">Educação Inclusiva • Deficiência Visual &amp; Auditiva</span>
+          <span class="edu-brand__tag">{{ t().brandTag }}</span>
         </div>
       </div>
 
       <div class="edu-header__actions">
         @switch (api.connectionMode()) {
           @case ('cloud-run') {
-            <span class="status-pill status-pill--cloud" title="Conectado ao backend Django no Google Cloud Run">
+            <span class="status-pill status-pill--cloud" [title]="t().statusCloudTitle">
               <span class="status-dot" aria-hidden="true"></span>
-              Cloud Run API
+              {{ t().statusCloudLabel }}
             </span>
           }
           @case ('local-demo') {
-            <span
-              class="status-pill status-pill--demo"
-              title="Executando motor interativo local no GitHub Pages (base institucional embarcada)"
-            >
+            <span class="status-pill status-pill--demo" [title]="t().statusDemoTitle">
               <span class="status-dot" aria-hidden="true"></span>
-              Demo Interativo
+              {{ t().statusDemoLabel }}
             </span>
           }
           @default {
-            <span class="status-pill">Conectando...</span>
+            <span class="status-pill">{{ t().statusConnecting }}</span>
           }
         }
 
@@ -46,19 +43,19 @@
             [href]="api.swaggerDocsUrl"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Abrir documentação Swagger da API"
+            [attr.aria-label]="t().apiDocsAria"
           >
             API Docs
           </a>
         }
 
-        <div class="font-controls" role="group" aria-label="Tamanho do texto">
+        <div class="font-controls" role="group" [attr.aria-label]="t().fontGroupAria">
           <button
             type="button"
             class="icon-btn"
             (click)="prefs.adjustFontScale(-0.1)"
-            aria-label="Diminuir tamanho da fonte"
-            title="Diminuir fonte"
+            [attr.aria-label]="t().fontDecreaseAria"
+            [title]="t().fontDecreaseTitle"
           >
             A-
           </button>
@@ -66,8 +63,8 @@
             type="button"
             class="icon-btn"
             (click)="prefs.resetFontScale()"
-            [attr.aria-label]="'Tamanho da fonte atual: ' + fontScalePercent() + ' por cento. Clique para restaurar.'"
-            title="Restaurar tamanho da fonte"
+            [attr.aria-label]="t().fontResetAriaBefore + fontScalePercent() + t().fontResetAriaAfter"
+            [title]="t().fontResetTitle"
           >
             {{ fontScalePercent() }}%
           </button>
@@ -75,8 +72,8 @@
             type="button"
             class="icon-btn"
             (click)="prefs.adjustFontScale(0.1)"
-            aria-label="Aumentar tamanho da fonte"
-            title="Aumentar fonte"
+            [attr.aria-label]="t().fontIncreaseAria"
+            [title]="t().fontIncreaseTitle"
           >
             A+
           </button>
@@ -88,18 +85,30 @@
           [class.is-active]="prefs.isHighContrast()"
           [attr.aria-pressed]="prefs.isHighContrast()"
           (click)="prefs.toggleHighContrast()"
-          aria-label="Alternar modo de alto contraste WCAG AAA"
-          title="Alto Contraste WCAG AAA"
+          [attr.aria-label]="t().highContrastAria"
+          [title]="t().highContrastTitle"
         >
-          Alto Contraste
+          {{ t().highContrastLabel }}
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn lang-btn"
+          (click)="i18n.toggleLang()"
+          [attr.aria-label]="t().langToggleAria"
+          [title]="t().langToggleTitle"
+        >
+          <span [class.lang-active]="i18n.isPt()">PT</span>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <span [class.lang-active]="!i18n.isPt()">EN</span>
         </button>
 
         <button
           type="button"
           class="icon-btn"
           (click)="prefs.toggleLightDark()"
-          [attr.aria-label]="prefs.isDark() ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
-          [title]="prefs.isDark() ? 'Tema claro' : 'Tema escuro'"
+          [attr.aria-label]="prefs.isDark() ? t().themeToLightAria : t().themeToDarkAria"
+          [title]="prefs.isDark() ? t().themeToLightTitle : t().themeToDarkTitle"
         >
           @if (prefs.isDark()) {
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -117,9 +126,9 @@
           type="button"
           class="icon-btn icon-btn--text"
           (click)="openAboutModal()"
-          aria-label="Abrir informações sobre o projeto e recursos de inclusão"
+          [attr.aria-label]="t().aboutAria"
         >
-          Sobre
+          {{ t().aboutLabel }}
         </button>
 
         <a
@@ -127,7 +136,7 @@
           href="https://github.com/rodrigossbr/rss-edu-ai-chatbot"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Abrir repositório no GitHub"
+          [attr.aria-label]="t().githubAria"
           title="GitHub"
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -138,7 +147,7 @@
     </div>
   </header>
 
-  <section class="a11y-bar" aria-label="Preferências rápidas de acessibilidade">
+  <section class="a11y-bar" [attr.aria-label]="t().a11yBarAria">
     <div class="a11y-bar__inner">
       <button
         type="button"
@@ -147,7 +156,7 @@
         [attr.aria-pressed]="prefs.simplifiedMode()"
         (click)="prefs.toggleSimplifiedMode()"
       >
-        ✨ Texto Simplificado
+        {{ t().simplifiedChip }}
       </button>
 
       <button
@@ -158,7 +167,7 @@
         [disabled]="!tts.supported()"
         (click)="prefs.toggleAutoReadResponses()"
       >
-        🔊 Ler Respostas Automaticamente
+        {{ t().autoReadChip }}
       </button>
 
       <button
@@ -169,13 +178,13 @@
         [disabled]="!tts.supported()"
         (click)="prefs.toggleVoiceAnnouncements()"
       >
-        ⌨️ Anunciar Foco (Tab)
+        {{ t().focusTtsChip }}
       </button>
 
       <label class="rate-control">
-        <span>Voz:</span>
+        <span>{{ t().voiceLabel }}</span>
         <select
-          aria-label="Velocidade da síntese de voz"
+          [attr.aria-label]="t().voiceRateAria"
           [value]="prefs.ttsRate()"
           (change)="onRateChange($event)"
         >
@@ -189,22 +198,22 @@
         type="button"
         class="a11y-chip vlibras-ignore vlibras-links"
         (click)="onOpenVlibras()"
-        aria-label="Abrir painel do intérprete virtual VLibras"
+        [attr.aria-label]="t().openVlibrasAria"
       >
-        🤟 Abrir VLibras
+        {{ t().openVlibrasChip }}
       </button>
 
       <button type="button" class="a11y-chip a11y-chip--reset" (click)="onNewConversation()">
-        ↺ Nova Conversa
+        {{ t().newChatChip }}
       </button>
     </div>
   </section>
 
   <main id="chat-main" class="chat-workspace">
-    <section class="suggestions" aria-label="Sugestões de perguntas">
-      <h1 class="sr-only">Conversa acessível com o assistente educacional ED</h1>
+    <section class="suggestions" [attr.aria-label]="t().suggestionsAria">
+      <h1 class="sr-only">{{ t().mainHeadingSr }}</h1>
       <div class="suggestions__list">
-        @for (item of suggestedPrompts; track item.label) {
+        @for (item of suggestedPrompts(); track item.label) {
           <button
             type="button"
             class="suggestion-pill"
@@ -223,13 +232,13 @@
       class="chat-feed"
       role="log"
       aria-live="polite"
-      aria-label="Histórico de mensagens do chat"
+      [attr.aria-label]="t().chatFeedAria"
       [attr.aria-busy]="isSending()"
     >
       @for (msg of messages(); track msg.id) {
         <article class="msg" [class.msg--user]="msg.role === 'user'" [class.msg--bot]="msg.role === 'bot'">
           <div class="msg__avatar" aria-hidden="true">
-            {{ msg.role === 'bot' ? 'ED' : 'Você' }}
+            {{ msg.role === 'bot' ? 'ED' : t().avatarUser }}
           </div>
 
           <div class="msg__card">
@@ -237,23 +246,23 @@
               <div class="msg__badges">
                 @if (msg.aiGenerated) {
                   <span class="badge badge--ai" role="note">
-                    ⚠️ Texto gerado por IA generativa
+                    {{ t().badgeAi }}
                   </span>
                 } @else if (msg.sourceType === 'institutional') {
                   <span class="badge badge--verified">
-                    ✓ Fonte institucional verificada
+                    {{ t().badgeVerified }}
                   </span>
                 } @else {
                   <span class="badge badge--system">
-                    ED • Assistente Inclusivo
+                    {{ t().badgeSystem }}
                   </span>
                 }
 
                 @if (msg.simplified) {
-                  <span class="badge badge--info">✨ Simplificado</span>
+                  <span class="badge badge--info">{{ t().badgeSimplified }}</span>
                 }
                 @if (msg.recoveryApplied) {
-                  <span class="badge badge--info">🔄 Recuperação adaptativa</span>
+                  <span class="badge badge--info">{{ t().badgeRecovery }}</span>
                 }
               </div>
             }
@@ -261,7 +270,7 @@
             <div #msgBody class="msg__body" [innerHTML]="msg.text | safeMarkdown"></div>
 
             @if (msg.role === 'bot') {
-              <div class="msg__actions" role="group" aria-label="Ações de acessibilidade e avaliação">
+              <div class="msg__actions" role="group" [attr.aria-label]="t().msgActionsAria">
                 @if (tts.supported()) {
                   <button
                     type="button"
@@ -269,11 +278,11 @@
                     (click)="onToggleSpeakMessage(msg)"
                     [attr.aria-label]="
                       tts.speaking() && tts.activeMessageId() === msg.id
-                        ? 'Parar leitura desta resposta'
-                        : 'Ouvir esta resposta em voz alta'
+                        ? t().stopReadingAria
+                        : t().readAloudAria
                     "
                   >
-                    {{ tts.speaking() && tts.activeMessageId() === msg.id ? '⏹ Parar' : '🔊 Ouvir' }}
+                    {{ tts.speaking() && tts.activeMessageId() === msg.id ? t().stopBtn : t().listenBtn }}
                   </button>
                 }
 
@@ -282,9 +291,9 @@
                   class="msg-action vlibras-ignore vlibras-links"
                   [disabled]="vlibras.loading()"
                   (click)="onTranslateLibras(msgBody, msg)"
-                  aria-label="Traduzir esta resposta em Libras usando VLibras"
+                  [attr.aria-label]="t().librasAria"
                 >
-                  {{ vlibras.loading() ? '⏳ Carregando Libras...' : '🤟 Ver em Libras' }}
+                  {{ vlibras.loading() ? t().librasLoadingBtn : t().librasBtn }}
                 </button>
 
                 @if (msg.id !== 'welcome-ed') {
@@ -294,9 +303,9 @@
                       class="msg-action vlibras-ignore vlibras-links"
                       [disabled]="isSending()"
                       (click)="onSimplifyMessage(msg)"
-                      aria-label="Gerar versão simplificada desta resposta"
+                      [attr.aria-label]="t().simplifyAria"
                     >
-                      ✨ Simplificar
+                      {{ t().simplifyBtn }}
                     </button>
                   }
 
@@ -307,9 +316,9 @@
                       [class.is-selected]="msg.feedbackGiven === 'up'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'up'"
                       (click)="onFeedback(msg, true)"
-                      aria-label="Marcar resposta como útil"
+                      [attr.aria-label]="t().feedbackUpAria"
                     >
-                      👍 Útil
+                      {{ t().feedbackUpBtn }}
                     </button>
                     <button
                       type="button"
@@ -317,9 +326,9 @@
                       [class.is-selected-neg]="msg.feedbackGiven === 'down'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'down'"
                       (click)="onFeedback(msg, false)"
-                      aria-label="Marcar resposta como não útil para receber explicação adaptada"
+                      [attr.aria-label]="t().feedbackDownAria"
                     >
-                      👎 Não gostei
+                      {{ t().feedbackDownBtn }}
                     </button>
                   </div>
                 }
@@ -334,20 +343,20 @@
           <span class="typing-dot"></span>
           <span class="typing-dot"></span>
           <span class="typing-dot"></span>
-          <span>ED está preparando uma resposta acessível...</span>
+          <span>{{ t().typingIndicator }}</span>
         </div>
       }
     </section>
 
-    <form class="composer" (ngSubmit)="onSubmit()" aria-label="Enviar pergunta ao assistente ED">
+    <form class="composer" (ngSubmit)="onSubmit()" [attr.aria-label]="t().composerAria">
       @if (stt.interimTranscript()) {
         <div class="interim-banner" role="status">
-          🎙️ Ouvindo: "{{ stt.interimTranscript() }}"
+          {{ t().listeningPrefix }}{{ stt.interimTranscript() }}"
         </div>
       }
 
       <div class="composer__row">
-        <label class="sr-only" for="chat-input">Digite ou dite sua pergunta</label>
+        <label class="sr-only" for="chat-input">{{ t().inputLabelSr }}</label>
         <input
           id="chat-input"
           name="chatInput"
@@ -355,7 +364,7 @@
           class="composer__input"
           [ngModel]="draftText()"
           (ngModelChange)="draftText.set($event)"
-          placeholder="Pergunte sobre campus, NAI, disciplinas ou clique no microfone..."
+          [placeholder]="t().inputPlaceholder"
           autocomplete="off"
           [disabled]="isSending()"
         />
@@ -367,15 +376,15 @@
             [class.is-listening]="stt.listening()"
             [attr.aria-pressed]="stt.listening()"
             (click)="onToggleVoiceInput()"
-            [attr.aria-label]="stt.listening() ? 'Parar ditado por voz' : 'Ativar ditado por voz'"
-            title="Ditado por voz (PT-BR)"
+            [attr.aria-label]="stt.listening() ? t().voiceStopAria : t().voiceStartAria"
+            [title]="t().voiceTitle"
           >
-            {{ stt.listening() ? '⏹ Ouvindo' : '🎙️ Falar' }}
+            {{ stt.listening() ? t().voiceListeningBtn : t().voiceSpeakBtn }}
           </button>
         }
 
         <button type="submit" class="composer__send" [disabled]="!canSend()">
-          Enviar
+          {{ t().sendBtn }}
         </button>
       </div>
     </form>
@@ -391,12 +400,12 @@
         (click)="$event.stopPropagation()"
       >
         <header class="modal-card__header">
-          <h2 id="about-modal-title">Sobre o ED — Educação Inclusiva com IA</h2>
+          <h2 id="about-modal-title">{{ t().aboutModal.title }}</h2>
           <button
             type="button"
             class="icon-btn"
             (click)="closeAboutModal()"
-            aria-label="Fechar janela sobre o projeto"
+            [attr.aria-label]="t().aboutModal.closeAria"
           >
             ✕
           </button>
@@ -404,18 +413,36 @@
 
         <div class="modal-card__body">
           <p>
-            O <strong>RSS Edu AI Chatbot (ED)</strong> é um assistente educacional inclusivo de
-            arquitetura híbrida (base institucional verificada + <strong>Gemini 3.5 Flash Lite</strong>),
-            projetado para promover autonomia de estudantes com
-            <strong>deficiência visual e auditiva</strong> no ambiente universitário.
+            {{ t().aboutModal.introBefore }}<strong>{{ t().aboutModal.introStrong1 }}</strong
+            >{{ t().aboutModal.introMiddle1 }}<strong>{{ t().aboutModal.introStrong2 }}</strong
+            >{{ t().aboutModal.introMiddle2 }}<strong>{{ t().aboutModal.introStrong3 }}</strong
+            >{{ t().aboutModal.introAfter }}
           </p>
 
-          <h3>Recursos de Inclusão (WCAG 2.1 &amp; AAA)</h3>
+          <h3>{{ t().aboutModal.pillarsHeading }}</h3>
           <ul>
-            <li><strong>Deficiência Visual:</strong> síntese de voz (Web Speech TTS), ditado por voz (STT), anúncio de foco por teclado (<code>Tab</code>), escala tipográfica (90%–135%) e tema <strong>Alto Contraste AAA</strong>.</li>
-            <li><strong>Deficiência Auditiva:</strong> tradução sob demanda em <strong>Libras (VLibras)</strong>, vídeos educativos legendados e modo de <strong>Texto Simplificado</strong>.</li>
-            <li><strong>Transparência de IA:</strong> toda resposta gerada por IA generativa (Gemini 3.5 Flash Lite) exibe aviso explícito visual, semântico (ARIA) e narrado em áudio.</li>
-            <li><strong>Recuperação Adaptativa:</strong> clicar em <em>👎 Não gostei</em> instrui o motor a reformular a explicação de modo mais simples na interação seguinte, sem armazenar dados pessoais (apenas <code>session_id</code> anônimo).</li>
+            <li>
+              <strong>{{ t().aboutModal.visualStrong }}</strong>{{ t().aboutModal.visualTextBefore
+              }}<code>Tab</code>{{ t().aboutModal.visualTextMiddle
+              }}<strong>{{ t().aboutModal.visualStrong2 }}</strong
+              >{{ t().aboutModal.visualAfter }}
+            </li>
+            <li>
+              <strong>{{ t().aboutModal.hearingStrong }}</strong
+              >{{ t().aboutModal.hearingTextBefore }}<strong>{{ t().aboutModal.hearingStrong2 }}</strong
+              >{{ t().aboutModal.hearingTextMiddle }}<strong>{{ t().aboutModal.hearingStrong3 }}</strong
+              >{{ t().aboutModal.hearingAfter }}
+            </li>
+            <li>
+              <strong>{{ t().aboutModal.transparencyStrong }}</strong
+              >{{ t().aboutModal.transparencyText }}
+            </li>
+            <li>
+              <strong>{{ t().aboutModal.recoveryStrong }}</strong
+              >{{ t().aboutModal.recoveryTextBefore }}<em>{{ t().aboutModal.recoveryEm }}</em
+              >{{ t().aboutModal.recoveryTextMiddle }}<code>session_id</code
+              >{{ t().aboutModal.recoveryAfter }}
+            </li>
           </ul>
         </div>
       </section>
