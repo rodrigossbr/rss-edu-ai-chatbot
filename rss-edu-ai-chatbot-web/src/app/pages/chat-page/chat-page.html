@@ -1,5 +1,5 @@
 <div class="edu-shell" appFocusTts>
-  <a class="skip-link" href="#chat-main">{{ t().skipToChat }}</a>
+  <a class="skip-link" href="#chat-main">{{ 'skipToChat' | i18nTranslate }}</a>
   <div class="sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</div>
 
   <header class="edu-header">
@@ -14,26 +14,26 @@
         />
         <div class="edu-brand__meta">
           <span class="edu-brand__title">RSS Edu AI Chatbot</span>
-          <span class="edu-brand__tag">{{ t().brandTag }}</span>
+          <span class="edu-brand__tag">{{ 'brandTag' | i18nTranslate }}</span>
         </div>
       </div>
 
       <div class="edu-header__actions">
         @switch (api.connectionMode()) {
           @case ('cloud-run') {
-            <span class="status-pill status-pill--cloud" [title]="t().statusCloudTitle">
+            <span class="status-pill status-pill--cloud" [title]="'statusCloudTitle' | i18nTranslate">
               <span class="status-dot" aria-hidden="true"></span>
-              {{ t().statusCloudLabel }}
+              {{ 'statusCloudLabel' | i18nTranslate }}
             </span>
           }
           @case ('local-demo') {
-            <span class="status-pill status-pill--demo" [title]="t().statusDemoTitle">
+            <span class="status-pill status-pill--demo" [title]="'statusDemoTitle' | i18nTranslate">
               <span class="status-dot" aria-hidden="true"></span>
-              {{ t().statusDemoLabel }}
+              {{ 'statusDemoLabel' | i18nTranslate }}
             </span>
           }
           @default {
-            <span class="status-pill">{{ t().statusConnecting }}</span>
+            <span class="status-pill">{{ 'statusConnecting' | i18nTranslate }}</span>
           }
         }
 
@@ -43,19 +43,19 @@
             [href]="api.swaggerDocsUrl"
             target="_blank"
             rel="noopener noreferrer"
-            [attr.aria-label]="t().apiDocsAria"
+            [attr.aria-label]="'apiDocsAria' | i18nTranslate"
           >
             API Docs
           </a>
         }
 
-        <div class="font-controls" role="group" [attr.aria-label]="t().fontGroupAria">
+        <div class="font-controls" role="group" [attr.aria-label]="'fontGroupAria' | i18nTranslate">
           <button
             type="button"
             class="icon-btn"
             (click)="prefs.adjustFontScale(-0.1)"
-            [attr.aria-label]="t().fontDecreaseAria"
-            [title]="t().fontDecreaseTitle"
+            [attr.aria-label]="'fontDecreaseAria' | i18nTranslate"
+            [title]="'fontDecreaseTitle' | i18nTranslate"
           >
             A-
           </button>
@@ -63,8 +63,8 @@
             type="button"
             class="icon-btn"
             (click)="prefs.resetFontScale()"
-            [attr.aria-label]="t().fontResetAriaBefore + fontScalePercent() + t().fontResetAriaAfter"
-            [title]="t().fontResetTitle"
+            [attr.aria-label]="'fontResetAria' | i18nTranslate: { percent: fontScalePercent() }"
+            [title]="'fontResetTitle' | i18nTranslate"
           >
             {{ fontScalePercent() }}%
           </button>
@@ -72,8 +72,8 @@
             type="button"
             class="icon-btn"
             (click)="prefs.adjustFontScale(0.1)"
-            [attr.aria-label]="t().fontIncreaseAria"
-            [title]="t().fontIncreaseTitle"
+            [attr.aria-label]="'fontIncreaseAria' | i18nTranslate"
+            [title]="'fontIncreaseTitle' | i18nTranslate"
           >
             A+
           </button>
@@ -85,30 +85,30 @@
           [class.is-active]="prefs.isHighContrast()"
           [attr.aria-pressed]="prefs.isHighContrast()"
           (click)="prefs.toggleHighContrast()"
-          [attr.aria-label]="t().highContrastAria"
-          [title]="t().highContrastTitle"
+          [attr.aria-label]="'highContrastAria' | i18nTranslate"
+          [title]="'highContrastTitle' | i18nTranslate"
         >
-          {{ t().highContrastLabel }}
+          {{ 'highContrastLabel' | i18nTranslate }}
         </button>
 
         <button
           type="button"
           class="icon-btn lang-btn"
-          (click)="i18n.toggleLang()"
-          [attr.aria-label]="t().langToggleAria"
-          [title]="t().langToggleTitle"
+          (click)="onToggleLang()"
+          [attr.aria-label]="'langToggleAria' | i18nTranslate"
+          [title]="'langToggleTitle' | i18nTranslate"
         >
-          <span [class.lang-active]="i18n.isPt()">PT</span>
+          <span [class.lang-active]="isPt()">PT</span>
           <span class="lang-sep" aria-hidden="true">|</span>
-          <span [class.lang-active]="!i18n.isPt()">EN</span>
+          <span [class.lang-active]="!isPt()">EN</span>
         </button>
 
         <button
           type="button"
           class="icon-btn"
           (click)="prefs.toggleLightDark()"
-          [attr.aria-label]="prefs.isDark() ? t().themeToLightAria : t().themeToDarkAria"
-          [title]="prefs.isDark() ? t().themeToLightTitle : t().themeToDarkTitle"
+          [attr.aria-label]="(prefs.isDark() ? 'themeToLightAria' : 'themeToDarkAria') | i18nTranslate"
+          [title]="(prefs.isDark() ? 'themeToLightTitle' : 'themeToDarkTitle') | i18nTranslate"
         >
           @if (prefs.isDark()) {
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -126,9 +126,9 @@
           type="button"
           class="icon-btn icon-btn--text"
           (click)="openAboutModal()"
-          [attr.aria-label]="t().aboutAria"
+          [attr.aria-label]="'aboutAria' | i18nTranslate"
         >
-          {{ t().aboutLabel }}
+          {{ 'aboutLabel' | i18nTranslate }}
         </button>
 
         <a
@@ -136,7 +136,7 @@
           href="https://github.com/rodrigossbr/rss-edu-ai-chatbot"
           target="_blank"
           rel="noopener noreferrer"
-          [attr.aria-label]="t().githubAria"
+          [attr.aria-label]="'githubAria' | i18nTranslate"
           title="GitHub"
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -147,7 +147,7 @@
     </div>
   </header>
 
-  <section class="a11y-bar" [attr.aria-label]="t().a11yBarAria">
+  <section class="a11y-bar" [attr.aria-label]="'a11yBarAria' | i18nTranslate">
     <div class="a11y-bar__inner">
       <button
         type="button"
@@ -156,7 +156,7 @@
         [attr.aria-pressed]="prefs.simplifiedMode()"
         (click)="prefs.toggleSimplifiedMode()"
       >
-        {{ t().simplifiedChip }}
+        {{ 'simplifiedChip' | i18nTranslate }}
       </button>
 
       <button
@@ -167,7 +167,7 @@
         [disabled]="!tts.supported()"
         (click)="prefs.toggleAutoReadResponses()"
       >
-        {{ t().autoReadChip }}
+        {{ 'autoReadChip' | i18nTranslate }}
       </button>
 
       <button
@@ -178,13 +178,13 @@
         [disabled]="!tts.supported()"
         (click)="prefs.toggleVoiceAnnouncements()"
       >
-        {{ t().focusTtsChip }}
+        {{ 'focusTtsChip' | i18nTranslate }}
       </button>
 
       <label class="rate-control">
-        <span>{{ t().voiceLabel }}</span>
+        <span>{{ 'voiceLabel' | i18nTranslate }}</span>
         <select
-          [attr.aria-label]="t().voiceRateAria"
+          [attr.aria-label]="'voiceRateAria' | i18nTranslate"
           [value]="prefs.ttsRate()"
           (change)="onRateChange($event)"
         >
@@ -198,20 +198,20 @@
         type="button"
         class="a11y-chip vlibras-ignore vlibras-links"
         (click)="onOpenVlibras()"
-        [attr.aria-label]="t().openVlibrasAria"
+        [attr.aria-label]="'openVlibrasAria' | i18nTranslate"
       >
-        {{ t().openVlibrasChip }}
+        {{ 'openVlibrasChip' | i18nTranslate }}
       </button>
 
       <button type="button" class="a11y-chip a11y-chip--reset" (click)="onNewConversation()">
-        {{ t().newChatChip }}
+        {{ 'newChatChip' | i18nTranslate }}
       </button>
     </div>
   </section>
 
   <main id="chat-main" class="chat-workspace">
-    <section class="suggestions" [attr.aria-label]="t().suggestionsAria">
-      <h1 class="sr-only">{{ t().mainHeadingSr }}</h1>
+    <section class="suggestions" [attr.aria-label]="'suggestionsAria' | i18nTranslate">
+      <h1 class="sr-only">{{ 'mainHeadingSr' | i18nTranslate }}</h1>
       <div class="suggestions__list">
         @for (item of suggestedPrompts(); track item.label) {
           <button
@@ -232,13 +232,13 @@
       class="chat-feed"
       role="log"
       aria-live="polite"
-      [attr.aria-label]="t().chatFeedAria"
+      [attr.aria-label]="'chatFeedAria' | i18nTranslate"
       [attr.aria-busy]="isSending()"
     >
       @for (msg of messages(); track msg.id) {
         <article class="msg" [class.msg--user]="msg.role === 'user'" [class.msg--bot]="msg.role === 'bot'">
           <div class="msg__avatar" aria-hidden="true">
-            {{ msg.role === 'bot' ? 'ED' : t().avatarUser }}
+            {{ msg.role === 'bot' ? 'ED' : ('avatarUser' | i18nTranslate) }}
           </div>
 
           <div class="msg__card">
@@ -246,23 +246,23 @@
               <div class="msg__badges">
                 @if (msg.aiGenerated) {
                   <span class="badge badge--ai" role="note">
-                    {{ t().badgeAi }}
+                    {{ 'badgeAi' | i18nTranslate }}
                   </span>
                 } @else if (msg.sourceType === 'institutional') {
                   <span class="badge badge--verified">
-                    {{ t().badgeVerified }}
+                    {{ 'badgeVerified' | i18nTranslate }}
                   </span>
                 } @else {
                   <span class="badge badge--system">
-                    {{ t().badgeSystem }}
+                    {{ 'badgeSystem' | i18nTranslate }}
                   </span>
                 }
 
                 @if (msg.simplified) {
-                  <span class="badge badge--info">{{ t().badgeSimplified }}</span>
+                  <span class="badge badge--info">{{ 'badgeSimplified' | i18nTranslate }}</span>
                 }
                 @if (msg.recoveryApplied) {
-                  <span class="badge badge--info">{{ t().badgeRecovery }}</span>
+                  <span class="badge badge--info">{{ 'badgeRecovery' | i18nTranslate }}</span>
                 }
               </div>
             }
@@ -270,19 +270,22 @@
             <div #msgBody class="msg__body" [innerHTML]="msg.text | safeMarkdown"></div>
 
             @if (msg.role === 'bot') {
-              <div class="msg__actions" role="group" [attr.aria-label]="t().msgActionsAria">
+              <div class="msg__actions" role="group" [attr.aria-label]="'msgActionsAria' | i18nTranslate">
                 @if (tts.supported()) {
                   <button
                     type="button"
                     class="msg-action vlibras-ignore vlibras-links"
                     (click)="onToggleSpeakMessage(msg)"
                     [attr.aria-label]="
-                      tts.speaking() && tts.activeMessageId() === msg.id
-                        ? t().stopReadingAria
-                        : t().readAloudAria
+                      (tts.speaking() && tts.activeMessageId() === msg.id
+                        ? 'stopReadingAria'
+                        : 'readAloudAria') | i18nTranslate
                     "
                   >
-                    {{ tts.speaking() && tts.activeMessageId() === msg.id ? t().stopBtn : t().listenBtn }}
+                    {{
+                      (tts.speaking() && tts.activeMessageId() === msg.id ? 'stopBtn' : 'listenBtn')
+                        | i18nTranslate
+                    }}
                   </button>
                 }
 
@@ -291,9 +294,9 @@
                   class="msg-action vlibras-ignore vlibras-links"
                   [disabled]="vlibras.loading()"
                   (click)="onTranslateLibras(msgBody, msg)"
-                  [attr.aria-label]="t().librasAria"
+                  [attr.aria-label]="'librasAria' | i18nTranslate"
                 >
-                  {{ vlibras.loading() ? t().librasLoadingBtn : t().librasBtn }}
+                  {{ (vlibras.loading() ? 'librasLoadingBtn' : 'librasBtn') | i18nTranslate }}
                 </button>
 
                 @if (msg.id !== 'welcome-ed') {
@@ -303,9 +306,9 @@
                       class="msg-action vlibras-ignore vlibras-links"
                       [disabled]="isSending()"
                       (click)="onSimplifyMessage(msg)"
-                      [attr.aria-label]="t().simplifyAria"
+                      [attr.aria-label]="'simplifyAria' | i18nTranslate"
                     >
-                      {{ t().simplifyBtn }}
+                      {{ 'simplifyBtn' | i18nTranslate }}
                     </button>
                   }
 
@@ -316,9 +319,9 @@
                       [class.is-selected]="msg.feedbackGiven === 'up'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'up'"
                       (click)="onFeedback(msg, true)"
-                      [attr.aria-label]="t().feedbackUpAria"
+                      [attr.aria-label]="'feedbackUpAria' | i18nTranslate"
                     >
-                      {{ t().feedbackUpBtn }}
+                      {{ 'feedbackUpBtn' | i18nTranslate }}
                     </button>
                     <button
                       type="button"
@@ -326,9 +329,9 @@
                       [class.is-selected-neg]="msg.feedbackGiven === 'down'"
                       [attr.aria-pressed]="msg.feedbackGiven === 'down'"
                       (click)="onFeedback(msg, false)"
-                      [attr.aria-label]="t().feedbackDownAria"
+                      [attr.aria-label]="'feedbackDownAria' | i18nTranslate"
                     >
-                      {{ t().feedbackDownBtn }}
+                      {{ 'feedbackDownBtn' | i18nTranslate }}
                     </button>
                   </div>
                 }
@@ -343,20 +346,20 @@
           <span class="typing-dot"></span>
           <span class="typing-dot"></span>
           <span class="typing-dot"></span>
-          <span>{{ t().typingIndicator }}</span>
+          <span>{{ 'typingIndicator' | i18nTranslate }}</span>
         </div>
       }
     </section>
 
-    <form class="composer" (ngSubmit)="onSubmit()" [attr.aria-label]="t().composerAria">
+    <form class="composer" (ngSubmit)="onSubmit()" [attr.aria-label]="'composerAria' | i18nTranslate">
       @if (stt.interimTranscript()) {
         <div class="interim-banner" role="status">
-          {{ t().listeningPrefix }}{{ stt.interimTranscript() }}"
+          {{ 'listeningBanner' | i18nTranslate: { transcript: stt.interimTranscript() } }}
         </div>
       }
 
       <div class="composer__row">
-        <label class="sr-only" for="chat-input">{{ t().inputLabelSr }}</label>
+        <label class="sr-only" for="chat-input">{{ 'inputLabelSr' | i18nTranslate }}</label>
         <input
           id="chat-input"
           name="chatInput"
@@ -364,7 +367,7 @@
           class="composer__input"
           [ngModel]="draftText()"
           (ngModelChange)="draftText.set($event)"
-          [placeholder]="t().inputPlaceholder"
+          [placeholder]="'inputPlaceholder' | i18nTranslate"
           autocomplete="off"
           [disabled]="isSending()"
         />
@@ -376,15 +379,15 @@
             [class.is-listening]="stt.listening()"
             [attr.aria-pressed]="stt.listening()"
             (click)="onToggleVoiceInput()"
-            [attr.aria-label]="stt.listening() ? t().voiceStopAria : t().voiceStartAria"
-            [title]="t().voiceTitle"
+            [attr.aria-label]="(stt.listening() ? 'voiceStopAria' : 'voiceStartAria') | i18nTranslate"
+            [title]="'voiceTitle' | i18nTranslate"
           >
-            {{ stt.listening() ? t().voiceListeningBtn : t().voiceSpeakBtn }}
+            {{ (stt.listening() ? 'voiceListeningBtn' : 'voiceSpeakBtn') | i18nTranslate }}
           </button>
         }
 
         <button type="submit" class="composer__send" [disabled]="!canSend()">
-          {{ t().sendBtn }}
+          {{ 'sendBtn' | i18nTranslate }}
         </button>
       </div>
     </form>
@@ -400,12 +403,12 @@
         (click)="$event.stopPropagation()"
       >
         <header class="modal-card__header">
-          <h2 id="about-modal-title">{{ t().aboutModal.title }}</h2>
+          <h2 id="about-modal-title">{{ 'aboutModal.title' | i18nTranslate }}</h2>
           <button
             type="button"
             class="icon-btn"
             (click)="closeAboutModal()"
-            [attr.aria-label]="t().aboutModal.closeAria"
+            [attr.aria-label]="'aboutModal.closeAria' | i18nTranslate"
           >
             ✕
           </button>
@@ -413,35 +416,35 @@
 
         <div class="modal-card__body">
           <p>
-            {{ t().aboutModal.introBefore }}<strong>{{ t().aboutModal.introStrong1 }}</strong
-            >{{ t().aboutModal.introMiddle1 }}<strong>{{ t().aboutModal.introStrong2 }}</strong
-            >{{ t().aboutModal.introMiddle2 }}<strong>{{ t().aboutModal.introStrong3 }}</strong
-            >{{ t().aboutModal.introAfter }}
+            {{ 'aboutModal.introBefore' | i18nTranslate }}<strong>{{ 'aboutModal.introStrong1' | i18nTranslate }}</strong
+            >{{ 'aboutModal.introMiddle1' | i18nTranslate }}<strong>{{ 'aboutModal.introStrong2' | i18nTranslate }}</strong
+            >{{ 'aboutModal.introMiddle2' | i18nTranslate }}<strong>{{ 'aboutModal.introStrong3' | i18nTranslate }}</strong
+            >{{ 'aboutModal.introAfter' | i18nTranslate }}
           </p>
 
-          <h3>{{ t().aboutModal.pillarsHeading }}</h3>
+          <h3>{{ 'aboutModal.pillarsHeading' | i18nTranslate }}</h3>
           <ul>
             <li>
-              <strong>{{ t().aboutModal.visualStrong }}</strong>{{ t().aboutModal.visualTextBefore
-              }}<code>Tab</code>{{ t().aboutModal.visualTextMiddle
-              }}<strong>{{ t().aboutModal.visualStrong2 }}</strong
-              >{{ t().aboutModal.visualAfter }}
+              <strong>{{ 'aboutModal.visualStrong' | i18nTranslate }}</strong>{{ 'aboutModal.visualTextBefore' | i18nTranslate
+              }}<code>Tab</code>{{ 'aboutModal.visualTextMiddle' | i18nTranslate
+              }}<strong>{{ 'aboutModal.visualStrong2' | i18nTranslate }}</strong
+              >{{ 'aboutModal.visualAfter' | i18nTranslate }}
             </li>
             <li>
-              <strong>{{ t().aboutModal.hearingStrong }}</strong
-              >{{ t().aboutModal.hearingTextBefore }}<strong>{{ t().aboutModal.hearingStrong2 }}</strong
-              >{{ t().aboutModal.hearingTextMiddle }}<strong>{{ t().aboutModal.hearingStrong3 }}</strong
-              >{{ t().aboutModal.hearingAfter }}
+              <strong>{{ 'aboutModal.hearingStrong' | i18nTranslate }}</strong
+              >{{ 'aboutModal.hearingTextBefore' | i18nTranslate }}<strong>{{ 'aboutModal.hearingStrong2' | i18nTranslate }}</strong
+              >{{ 'aboutModal.hearingTextMiddle' | i18nTranslate }}<strong>{{ 'aboutModal.hearingStrong3' | i18nTranslate }}</strong
+              >{{ 'aboutModal.hearingAfter' | i18nTranslate }}
             </li>
             <li>
-              <strong>{{ t().aboutModal.transparencyStrong }}</strong
-              >{{ t().aboutModal.transparencyText }}
+              <strong>{{ 'aboutModal.transparencyStrong' | i18nTranslate }}</strong
+              >{{ 'aboutModal.transparencyText' | i18nTranslate }}
             </li>
             <li>
-              <strong>{{ t().aboutModal.recoveryStrong }}</strong
-              >{{ t().aboutModal.recoveryTextBefore }}<em>{{ t().aboutModal.recoveryEm }}</em
-              >{{ t().aboutModal.recoveryTextMiddle }}<code>session_id</code
-              >{{ t().aboutModal.recoveryAfter }}
+              <strong>{{ 'aboutModal.recoveryStrong' | i18nTranslate }}</strong
+              >{{ 'aboutModal.recoveryTextBefore' | i18nTranslate }}<em>{{ 'aboutModal.recoveryEm' | i18nTranslate }}</em
+              >{{ 'aboutModal.recoveryTextMiddle' | i18nTranslate }}<code>session_id</code
+              >{{ 'aboutModal.recoveryAfter' | i18nTranslate }}
             </li>
           </ul>
         </div>

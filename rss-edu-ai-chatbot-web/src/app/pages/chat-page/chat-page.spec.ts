@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { provideStateStoreConfig } from '@rssbr/state-store';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { I18nService } from '../../core/i18n/i18n.service';
+import { EDU_CHATBOT_I18N_CONFIG } from '../../core/i18n/edu-chatbot-i18n.config';
 import { ChatbotApiService } from '../../core/services/chatbot-api/chatbot-api.service';
 import { SpeechRecognitionService } from '../../core/services/speech-recognition/speech-recognition.service';
 import { TtsService } from '../../core/services/tts/tts.service';
@@ -30,7 +31,7 @@ describe('ChatPageComponent', () => {
     return el;
   };
 
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.clear();
     speakSpy = vi.fn();
     stopSpy = vi.fn();
@@ -47,6 +48,7 @@ describe('ChatPageComponent', () => {
       providers: [
         provideHttpClient(),
         provideStateStoreConfig({ storage: 'memory' }),
+        provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
         {
           provide: ChatbotApiService,
           useValue: {
@@ -98,7 +100,7 @@ describe('ChatPageComponent', () => {
         },
       ],
     });
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
   });
 
   it('renders welcome message, handles prompt submission, AI transparency TTS, VLibras, simplify, feedback, and modal', async () => {

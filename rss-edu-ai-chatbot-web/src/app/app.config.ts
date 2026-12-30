@@ -6,9 +6,10 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { provideStateStoreConfig } from '@rssbr/state-store';
 import { routes } from './app.routes';
-import { I18nService } from './core/i18n/i18n.service';
+import { EDU_CHATBOT_I18N_CONFIG } from './core/i18n/edu-chatbot-i18n.config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,8 +20,7 @@ export const appConfig: ApplicationConfig = {
       storage: 'local',
       syncTabs: true,
     }),
-    provideAppInitializer(() => {
-      inject(I18nService);
-    }),
+    provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
+    provideAppInitializer(() => inject(RssI18nTranslateService).init()),
   ],
 };

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { AppLang } from '../../i18n/i18n.dictionary';
 import {
+  AppLang,
   AskRequestPayload,
   AskResponsePayload,
   FeedbackRequestPayload,

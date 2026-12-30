@@ -12,8 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { I18nService } from '../../core/i18n/i18n.service';
-import { ChatMessage } from '../../core/models/chat.models';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
+import { ChatMessage, SuggestedPrompt } from '../../core/models/chat.models';
 import { ChatbotApiService } from '../../core/services/chatbot-api/chatbot-api.service';
 import { SpeechRecognitionService } from '../../core/services/speech-recognition/speech-recognition.service';
 import { TtsService } from '../../core/services/tts/tts.service';
@@ -24,7 +24,7 @@ import { SafeMarkdownPipe } from '../../shared/pipes/safe-markdown/safe-markdown
 
 @Component({
   selector: 'app-chat-page',
-  imports: [FormsModule, FocusTtsDirective, SafeMarkdownPipe],
+  imports: [FormsModule, FocusTtsDirective, SafeMarkdownPipe, RssI18nTranslatePipe],
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,8 +33,11 @@ import { SafeMarkdownPipe } from '../../shared/pipes/safe-markdown/safe-markdown
   },
 })
 export class ChatPageComponent implements OnInit {
-  protected readonly i18n = inject(I18nService);
-  protected readonly t = this.i18n.t;
+  protected readonly i18n = inject(RssI18nTranslateService);
+  protected readonly isPt = computed<boolean>(() => this.i18n.lang() === 'pt');
+  protected readonly speechLang = computed<'pt-BR' | 'en-US'>(() =>
+    this.isPt() ? 'pt-BR' : 'en-US',
+  );
   protected readonly prefs = inject(AccessibilityPreferencesStore);
   protected readonly api = inject(ChatbotApiService);
   protected readonly tts = inject(TtsService);
@@ -49,7 +52,38 @@ export class ChatPageComponent implements OnInit {
 
   protected readonly fontScalePercent = computed(() => Math.round(this.prefs.fontScale() * 100));
   protected readonly canSend = computed(() => this.draftText().trim().length > 0 && !this.isSending());
-  protected readonly suggestedPrompts = computed(() => this.t().suggestedPrompts);
+  protected readonly suggestedPrompts = computed<readonly SuggestedPrompt[]>(() => [
+    {
+      label: this.i18n.t('suggestedPrompts.library.label'),
+      prompt: this.i18n.t('suggestedPrompts.library.prompt'),
+      category: this.i18n.t('suggestedPrompts.library.category'),
+    },
+    {
+      label: this.i18n.t('suggestedPrompts.nai.label'),
+      prompt: this.i18n.t('suggestedPrompts.nai.prompt'),
+      category: this.i18n.t('suggestedPrompts.nai.category'),
+    },
+    {
+      label: this.i18n.t('suggestedPrompts.mapScale.label'),
+      prompt: this.i18n.t('suggestedPrompts.mapScale.prompt'),
+      category: this.i18n.t('suggestedPrompts.mapScale.category'),
+    },
+    {
+      label: this.i18n.t('suggestedPrompts.wcag.label'),
+      prompt: this.i18n.t('suggestedPrompts.wcag.prompt'),
+      category: this.i18n.t('suggestedPrompts.wcag.category'),
+    },
+    {
+      label: this.i18n.t('suggestedPrompts.videos.label'),
+      prompt: this.i18n.t('suggestedPrompts.videos.prompt'),
+      category: this.i18n.t('suggestedPrompts.videos.category'),
+    },
+    {
+      label: this.i18n.t('suggestedPrompts.aiTip.label'),
+      prompt: this.i18n.t('suggestedPrompts.aiTip.prompt'),
+      category: this.i18n.t('suggestedPrompts.aiTip.category'),
+    },
+  ]);
 
   protected readonly ttsRates: readonly number[] = [0.85, 1.0, 1.15, 1.4];
 
@@ -59,7 +93,7 @@ export class ChatPageComponent implements OnInit {
 
   public constructor() {
     effect(() => {
-      const welcomeText = this.t().welcomeText;
+      const welcomeText = this.i18n.t('welcomeText');
       this.messages.update((items) =>
         items.map((item) => (item.id === 'welcome-ed' ? { ...item, text: welcomeText } : item)),
       );
@@ -69,7 +103,7 @@ export class ChatPageComponent implements OnInit {
       const spoken = this.stt.finalTranscript();
       if (spoken) {
         this.draftText.set(spoken);
-        this.announce(`${this.t().announceTranscriptPrefix}${spoken}`);
+        this.announce(this.i18n.t('announceTranscript', { transcript: spoken }));
       }
     });
 
@@ -123,8 +157,7 @@ export class ChatPageComponent implements OnInit {
       message.intent ?? null,
     );
 
-    const dict = this.t();
-    this.announce(helpful ? dict.announceFeedbackUp : dict.announceFeedbackDown);
+    this.announce(this.i18n.t(helpful ? 'announceFeedbackUp' : 'announceFeedbackDown'));
   }
 
   protected onToggleSpeakMessage(message: ChatMessage): void {
@@ -133,33 +166,36 @@ export class ChatPageComponent implements OnInit {
       return;
     }
 
-    const prefix = message.aiGenerated ? this.t().aiTtsPrefix : '';
-    this.tts.speak(`${prefix}${message.text}`, this.prefs.ttsRate(), message.id, this.i18n.speechLang());
+    const prefix = message.aiGenerated ? this.i18n.t('aiTtsPrefix') : '';
+    this.tts.speak(`${prefix}${message.text}`, this.prefs.ttsRate(), message.id, this.speechLang());
   }
 
   protected onOpenVlibras(): void {
     void this.vlibras.openWidget();
-    this.announce(this.t().announceOpenVlibras);
+    this.announce(this.i18n.t('announceOpenVlibras'));
   }
 
   protected onTranslateLibras(element: HTMLElement | null, message: ChatMessage): void {
     void this.vlibras.translateElement(element, message.text);
-    this.announce(this.t().announceTranslateVlibras);
+    this.announce(this.i18n.t('announceTranslateVlibras'));
   }
 
   protected onToggleVoiceInput(): void {
     this.tts.stop();
     const wasListening = this.stt.listening();
-    this.stt.toggle(this.i18n.speechLang());
-    const dict = this.t();
-    this.announce(wasListening ? dict.announceVoiceStopped : dict.announceVoiceStarted);
+    this.stt.toggle(this.speechLang());
+    this.announce(this.i18n.t(wasListening ? 'announceVoiceStopped' : 'announceVoiceStarted'));
+  }
+
+  protected onToggleLang(): void {
+    void this.i18n.toggleLang();
   }
 
   protected onNewConversation(): void {
     this.tts.stop();
     this.api.resetSession();
     this.messages.set([this.createWelcomeMessage()]);
-    this.announce(this.t().announceNewChat);
+    this.announce(this.i18n.t('announceNewChat'));
   }
 
   protected openAboutModal(): void {
@@ -213,8 +249,9 @@ export class ChatPageComponent implements OnInit {
       };
 
       this.messages.update((items) => [...items, botMsg]);
-      const dict = this.t();
-      this.announce(response.ai_generated ? dict.announceAiResponse : dict.announceBotResponse);
+      this.announce(
+        this.i18n.t(response.ai_generated ? 'announceAiResponse' : 'announceBotResponse'),
+      );
 
       if (this.prefs.autoReadResponses()) {
         this.onToggleSpeakMessage(botMsg);
@@ -229,7 +266,7 @@ export class ChatPageComponent implements OnInit {
     return {
       id: 'welcome-ed',
       role: 'bot',
-      text: this.t().welcomeText,
+      text: this.i18n.t('welcomeText'),
       intent: 'saudacao',
       sourceType: 'system',
       aiGenerated: false,

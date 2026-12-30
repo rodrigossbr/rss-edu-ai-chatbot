@@ -1,3 +1,5 @@
+export type AppLang = 'pt' | 'en';
+
 export type ThemeMode = 'dark' | 'light' | 'high-contrast';
 
 export type ResponseSourceType = 'institutional' | 'generative' | 'system';

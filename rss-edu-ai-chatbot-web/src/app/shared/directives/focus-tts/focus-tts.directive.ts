@@ -1,5 +1,5 @@
 import { Directive, inject } from '@angular/core';
-import { I18nService } from '../../../core/i18n/i18n.service';
+import { RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { TtsService } from '../../../core/services/tts/tts.service';
 import { AccessibilityPreferencesStore } from '../../../core/stores/accessibility-preferences/accessibility-preferences.store';
 
@@ -14,7 +14,7 @@ import { AccessibilityPreferencesStore } from '../../../core/stores/accessibilit
 export class FocusTtsDirective {
   private readonly tts = inject(TtsService);
   private readonly prefs = inject(AccessibilityPreferencesStore);
-  private readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
   private keyboardMode = false;
 
   protected onKeydown(event: KeyboardEvent): void {
@@ -37,7 +37,8 @@ export class FocusTtsDirective {
 
     const description = this.describeElement(target);
     if (description) {
-      this.tts.speak(description, this.prefs.ttsRate(), null, this.i18n.speechLang());
+      const speechLang = this.i18n.lang() === 'pt' ? 'pt-BR' : 'en-US';
+      this.tts.speak(description, this.prefs.ttsRate(), null, speechLang);
     }
   }
 
@@ -48,22 +49,21 @@ export class FocusTtsDirective {
       return '';
     }
 
-    const dict = this.i18n.t();
     const tag = el.tagName.toLowerCase();
     const role = el.getAttribute('role') ?? tag;
     const roleName =
       role === 'button' || tag === 'button'
-        ? dict.focusRoleButton
+        ? this.i18n.t('focusRoleButton')
         : role === 'link' || tag === 'a'
-          ? dict.focusRoleLink
+          ? this.i18n.t('focusRoleLink')
           : '';
 
     const pressed = el.getAttribute('aria-pressed');
     const state =
       pressed === 'true'
-        ? dict.focusStateOn
+        ? this.i18n.t('focusStateOn')
         : pressed === 'false'
-          ? dict.focusStateOff
+          ? this.i18n.t('focusStateOff')
           : '';
 
     return [label, roleName, state].filter(Boolean).join(', ');

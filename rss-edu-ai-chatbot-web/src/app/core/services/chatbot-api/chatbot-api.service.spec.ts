@@ -1,8 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
 import { afterEach, describe, expect, it } from 'vitest';
 import { environment } from '../../../../environments/environment';
+import { EDU_CHATBOT_I18N_CONFIG } from '../../i18n/edu-chatbot-i18n.config';
 import { ChatbotApiService } from './chatbot-api.service';
 
 describe('ChatbotApiService', () => {
@@ -15,7 +17,11 @@ describe('ChatbotApiService', () => {
   it('connects to Cloud Run API when health and session succeed, then asks and sends feedback', async () => {
     environment.apiBaseUrl = 'https://edu-api.run.app/';
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
+      ],
     });
 
     const service = TestBed.inject(ChatbotApiService);
@@ -76,7 +82,11 @@ describe('ChatbotApiService', () => {
   it('activates local demo immediately when apiBaseUrl is placeholder or empty', async () => {
     environment.apiBaseUrl = '__API_BASE_URL__';
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
+      ],
     });
 
     const service = TestBed.inject(ChatbotApiService);
@@ -97,7 +107,11 @@ describe('ChatbotApiService', () => {
   it('falls back to local demo when health check fails', async () => {
     environment.apiBaseUrl = 'http://localhost:8000';
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
+      ],
     });
 
     const service = TestBed.inject(ChatbotApiService);

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { firstValueFrom, timeout } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
@@ -9,7 +10,6 @@ import {
   FeedbackRequestPayload,
   HealthResponsePayload,
 } from '../../models/chat.models';
-import { I18nService } from '../../i18n/i18n.service';
 import { LocalDemoEngineService } from '../local-demo-engine/local-demo-engine.service';
 
 @Injectable({ providedIn: 'root' })
@@ -20,7 +20,7 @@ export class ChatbotApiService {
 
   private readonly http = inject(HttpClient);
   private readonly localDemo = inject(LocalDemoEngineService);
-  private readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
   private readonly apiBaseUrl = this.sanitizeBaseUrl(environment.apiBaseUrl);
   private initPromise: Promise<void> | null = null;
 
@@ -66,7 +66,7 @@ export class ChatbotApiService {
       }
     }
 
-    return this.localDemo.ask(payload, this.i18n.lang());
+    return this.localDemo.ask(payload, this.i18n.lang() === 'en' ? 'en' : 'pt');
   }
 
   public async sendFeedback(

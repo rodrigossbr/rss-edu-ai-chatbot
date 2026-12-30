@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { provideStateStoreConfig } from '@rssbr/state-store';
 import { describe, expect, it, vi } from 'vitest';
-import { I18nService } from '../../../core/i18n/i18n.service';
+import { EDU_CHATBOT_I18N_CONFIG } from '../../../core/i18n/edu-chatbot-i18n.config';
 import { TtsService } from '../../../core/services/tts/tts.service';
 import { AccessibilityPreferencesStore } from '../../../core/stores/accessibility-preferences/accessibility-preferences.store';
 import { FocusTtsDirective } from './focus-tts.directive';
@@ -21,7 +22,7 @@ import { FocusTtsDirective } from './focus-tts.directive';
 class HostComponent {}
 
 describe('FocusTtsDirective', () => {
-  it('speaks element label, role, and state only during keyboard Tab navigation when enabled', () => {
+  it('speaks element label, role, and state only during keyboard Tab navigation when enabled', async () => {
     const speakSpy = vi.fn();
     localStorage.clear();
 
@@ -29,14 +30,15 @@ describe('FocusTtsDirective', () => {
       imports: [HostComponent],
       providers: [
         provideStateStoreConfig({ storage: 'memory' }),
+        provideRssI18nTranslate(EDU_CHATBOT_I18N_CONFIG),
         { provide: TtsService, useValue: { speak: speakSpy } },
       ],
     });
 
     const fixture = TestBed.createComponent(HostComponent);
     const prefs = TestBed.inject(AccessibilityPreferencesStore);
-    const i18n = TestBed.inject(I18nService);
-    i18n.setLang('pt');
+    const i18n = TestBed.inject(RssI18nTranslateService);
+    await i18n.setLang('pt');
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
@@ -66,7 +68,7 @@ describe('FocusTtsDirective', () => {
     expect(speakSpy).toHaveBeenCalledWith('Documentação, link', prefs.ttsRate(), null, 'pt-BR');
 
     // English mode announces English role & state with en-US speech lang
-    i18n.setLang('en');
+    await i18n.setLang('en');
     btnPressed.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     expect(speakSpy).toHaveBeenCalledWith('Alto Contraste, button, enabled', prefs.ttsRate(), null, 'en-US');
 
